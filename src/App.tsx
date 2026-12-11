@@ -10,6 +10,7 @@ import { PrototypePage } from './pages/PrototypePage'
 import { AuthPage } from './pages/AuthPage'
 import { DesktopHandoff } from './pages/DesktopHandoff'
 import { EditorConnect } from './pages/EditorConnect'
+import { useSyntaxIntent } from './lib/syntaxIntent'
 import { EDITOR_CONNECT_PATH } from '../shared/editorConnect'
 import { CliConnect } from './pages/CliConnect'
 import { CliDevice } from './pages/CliDevice'
@@ -73,6 +74,8 @@ export function App() {
   const [guestAuth, setGuestAuth] = useState<'signin' | 'signup' | null>(null)
   const signInRequired = useStore((s) => s.signInRequired)
   const me = useMe(session?.user.id)
+  /* opened from Syntax: start the course, open it, or connect an AI, once signed in */
+  useSyntaxIntent(!!session?.user)
   const identifiedUserId = useRef<string | null>(null)
 
   useEffect(() => {

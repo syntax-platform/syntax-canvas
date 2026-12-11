@@ -6,6 +6,7 @@
    Only Syntax's own origins are heard. Outside a Syntax layer nothing runs. */
 import type { SyntaxCourse } from '../course/courses'
 import { SYNTAX_DEV_URL, SYNTAX_STUDY_URL } from './accountSurface'
+import { readIntent, type SyntaxIntent } from './syntaxIntent'
 
 export const BRIDGE_PROTOCOL = 1
 
@@ -66,10 +67,12 @@ interface BridgeOptions {
   win: Window
   origins: readonly string[]
   onTheme(theme: BridgeTheme): void
+  /** What Syntax asked for, and its id for this opening of the layer. */
+  onIntent?(intent: SyntaxIntent, opening: string | null): void
 }
 
 /** Starts the bridge when Canvas runs inside Syntax's layer, or returns null when it does not. */
-export function startSyntaxBridge({ win, origins, onTheme }: BridgeOptions): SyntaxBridge | null {
+export function startSyntaxBridge({ win, origins, onTheme, onIntent }: BridgeOptions): SyntaxBridge | null {
   if (win.parent === win) return null
   let syntaxOrigin: string | null = null
   const send = (message: unknown) => {
@@ -79,12 +82,14 @@ export function startSyntaxBridge({ win, origins, onTheme }: BridgeOptions): Syn
 
   const onMessage = (event: MessageEvent) => {
     if (event.source !== win.parent || !origins.includes(event.origin)) return
-    const data = event.data as { type?: unknown; theme?: unknown; protocol?: unknown } | null
+    const data = event.data as { type?: unknown; theme?: unknown; protocol?: unknown; intent?: unknown; opening?: unknown } | null
     if (!data || typeof data !== 'object') return
     const theme = data.theme === 'dark' || data.theme === 'light' ? data.theme : null
     if (data.type === 'syntax.hello' && data.protocol === BRIDGE_PROTOCOL) {
       syntaxOrigin = event.origin
       if (theme) onTheme(theme)
+      const intent = readIntent(data.intent)
+      if (intent) onIntent?.(intent, typeof data.opening === 'string' && data.opening ? data.opening : null)
     } else if (data.type === 'theme.changed' && theme) {
       onTheme(theme)
     }

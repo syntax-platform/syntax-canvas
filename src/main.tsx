@@ -8,6 +8,7 @@ import { ErrorBoundary } from './components/ui/error-boundary'
 import { UpdateCard } from './components/UpdateCard'
 import { initTheme, setTheme } from './lib/theme'
 import { setActiveBridge, startSyntaxBridge, trustedSyntaxOrigins } from './lib/syntaxBridge'
+import { offerIntent } from './lib/syntaxIntent'
 import { initLocale } from './lib/i18n'
 import { installTranslateGuard } from './lib/translateGuard'
 import './styles.css'
@@ -15,9 +16,15 @@ import './styles.css'
 installTranslateGuard()
 initDesktopShell()
 initTheme()
-/* Inside Syntax's layer, say Canvas is ready and follow Syntax's theme (src/lib/syntaxBridge.ts). */
+/* Inside Syntax's layer, say Canvas is ready, follow Syntax's theme and take what it asked for
+   (src/lib/syntaxBridge.ts, src/lib/syntaxIntent.ts). */
 setActiveBridge(
-  startSyntaxBridge({ win: window, origins: trustedSyntaxOrigins(import.meta.env.VITE_SYNTAX_URL), onTheme: setTheme }),
+  startSyntaxBridge({
+    win: window,
+    origins: trustedSyntaxOrigins(import.meta.env.VITE_SYNTAX_URL),
+    onTheme: setTheme,
+    onIntent: offerIntent,
+  }),
 )
 
 /* `bun run local`'s sign-in link (src/lib/localSignIn.ts), redeemed before the app asks who is signed in. Only a
