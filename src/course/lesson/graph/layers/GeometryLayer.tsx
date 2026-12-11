@@ -57,9 +57,7 @@ export function PolygonFillsLayer({
         {(scene.polygons ?? []).map((poly, idx) => {
           const pts = poly.vertices.map(([x, y]) => `${vp.toPxX(x)},${vp.toPxY(y)}`).join(' ')
           const col = resolveColor(poly.dim ? 'muted' : poly.color, 'blue')
-          const baseFill =
-            poly.fillOpacity ??
-            (poly.dim ? STROKE.polygonDimFillOpacity : STROKE.polygonFillOpacity)
+          const baseFill = poly.fillOpacity ?? (poly.dim ? STROKE.polygonDimFillOpacity : STROKE.polygonFillOpacity)
           const opacity = computeGroupOpacity(poly.dim, poly.group, activeGroup, isDragging)
           return (
             <polygon
@@ -111,9 +109,7 @@ export function FunctionLinesAndStrokesLayer({
               fill={col}
               fillOpacity={c.dim ? 0.03 : 0.06}
               stroke={col}
-              strokeWidth={
-                isFocused ? STROKE.lineHighlight : c.dim ? STROKE.lineDim : STROKE.lineDefault
-              }
+              strokeWidth={isFocused ? STROKE.lineHighlight : c.dim ? STROKE.lineDim : STROKE.lineDefault}
               strokeDasharray={c.dashed ? STROKE.dashArray : undefined}
               opacity={opacity}
               className="bg-anim-stroke"
@@ -165,11 +161,7 @@ export function FunctionLinesAndStrokesLayer({
           const col = resolveColor(line.dim ? 'muted' : line.color, 'blue')
           const opacity = computeGroupOpacity(line.dim, line.group, activeGroup, isDragging)
           const isFocused = Boolean(activeGroup && line.group === activeGroup)
-          const baseW = line.width
-            ? Math.min(2.6, line.width)
-            : line.dim
-              ? STROKE.lineDim
-              : STROKE.lineDefault
+          const baseW = line.width ? Math.min(2.6, line.width) : line.dim ? STROKE.lineDim : STROKE.lineDefault
           const sw = isFocused ? Math.max(baseW + 0.75, STROKE.lineHighlight) : baseW
           const shouldAnimate = animateDrawIn && !line.dim && !line.dashed
 
@@ -182,9 +174,7 @@ export function FunctionLinesAndStrokesLayer({
               y2={y2}
               stroke={col}
               strokeWidth={sw}
-              strokeDasharray={
-                line.dashed ? STROKE.dashArray : shouldAnimate ? `${len}` : undefined
-              }
+              strokeDasharray={line.dashed ? STROKE.dashArray : shouldAnimate ? `${len}` : undefined}
               strokeDashoffset={shouldAnimate ? len : undefined}
               strokeLinecap="round"
               opacity={opacity}
@@ -201,11 +191,7 @@ export function FunctionLinesAndStrokesLayer({
           const col = resolveColor(seg.dim ? 'muted' : seg.color, 'blue')
           const opacity = computeGroupOpacity(seg.dim, seg.group, activeGroup, isDragging)
           const isFocused = Boolean(activeGroup && seg.group === activeGroup)
-          const baseW = seg.width
-            ? Math.min(2.6, seg.width)
-            : seg.dim
-              ? STROKE.lineDim
-              : STROKE.lineDefault
+          const baseW = seg.width ? Math.min(2.6, seg.width) : seg.dim ? STROKE.lineDim : STROKE.lineDefault
           const sw = isFocused ? Math.max(baseW + 0.75, STROKE.lineHighlight) : baseW
 
           const mx = (x1 + x2) / 2

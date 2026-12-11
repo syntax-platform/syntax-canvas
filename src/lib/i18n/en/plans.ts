@@ -113,6 +113,7 @@ export const plans = {
   courseDoorTitle: 'This door',
   courseStudy: 'Syntax is where a course is studied.',
   courseMake: 'This door is where a course is made.',
-  courseShelves: 'A shared course sits on a shelf by school, grade, or subject. A private course stays off the shelves.',
+  courseShelves:
+    'A shared course sits on a shelf by school, grade, or subject. A private course stays off the shelves.',
   fontLimitAction: 'Upgrade for unlimited fonts',
 } as const

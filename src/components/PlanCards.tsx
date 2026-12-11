@@ -121,7 +121,7 @@ export function PlanComparison({ className }: { className?: string }) {
 }
 
 /** The comparison itself, as Settings → Plan shows it, unfolded. */
-export function PlanComparisonTable({ className }: { className?: string }) {
+function PlanComparisonTable({ className }: { className?: string }) {
   const t = useT()
   return (
     <div className={cn('overflow-x-auto', className)}>

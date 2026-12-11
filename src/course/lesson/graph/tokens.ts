@@ -1,6 +1,6 @@
 import type { GeoColor } from './geoTypes'
 
-export const BG_COLORS: Record<GeoColor, string> = {
+const BG_COLORS: Record<GeoColor, string> = {
   blue: 'var(--bg-blue)',
   teal: 'var(--bg-teal)',
   amber: 'var(--bg-orange)',
@@ -40,9 +40,6 @@ export const HANDLE_METRICS = {
   },
 } as const
 
-export const SPRING_CLICK_TRANSITION = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)'
-export const SPRING_SETTLE_TRANSITION = 'transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1)'
-
 export const STROKE = {
   grid: 1,
   axis: 1.5,
@@ -56,8 +53,7 @@ export const STROKE = {
   polygonDimFillOpacity: 0.08,
 } as const
 
-export const ARROWHEAD_PATH =
-  'M6 0L0.226497 10L11.7735 10L6 0ZM6 10L7 10L7 9L6 9L5 9L5 10L6 10Z'
+export const ARROWHEAD_PATH = 'M6 0L0.226497 10L11.7735 10L6 0ZM6 10L7 10L7 9L6 9L5 9L5 10L6 10Z'
 
 export const CHEVRON_LEFT = 'M-12 4 L-16 0 L-12 -4'
 export const CHEVRON_RIGHT = 'M12 4 L16 0 L12 -4'

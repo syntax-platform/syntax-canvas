@@ -43,7 +43,7 @@ function circlePath(cx: number, cy: number, r: number): string {
  * Computes the exact 4-arc circular-fillet silhouette of two circles
  * (x1, y1, r1) and (x2, y2, r2) with concave fillet radius Rf.
  */
-export function buildCircularFilletPath(
+function buildCircularFilletPath(
   x1: number,
   y1: number,
   r1: number,
@@ -165,10 +165,7 @@ export function computeOuterMembraneUnion(
   // broad enough to read as one dividing membrane rather than a thin bridge.
   const overlapRatio = clamp((maxDist - d) / maxDist, 0, 1)
   const minRequiredFillet = Math.max(1.2, (d - 2 * effR) / 2 + 0.8)
-  const filletR = Math.max(
-    minRequiredFillet,
-    1.2 + Math.pow(overlapRatio, 1.35) * (baseR * 2.1),
-  )
+  const filletR = Math.max(minRequiredFillet, 1.2 + Math.pow(overlapRatio, 1.35) * (baseR * 2.1))
 
   const path = buildCircularFilletPath(x1, y1, effR, x2, y2, effR, filletR)
   if (!path) return null
@@ -221,10 +218,7 @@ export function computeNucleusUnion(
 
   const overlapRatio = clamp((maxDist - d) / Math.max(1, maxDist - diff), 0, 1)
   const minReq = Math.max(0.9, (d - (er1 + er2)) / 2 + 0.6)
-  const filletR = Math.max(
-    minReq,
-    0.9 + Math.pow(overlapRatio, 1.25) * (maxR * 1.45),
-  )
+  const filletR = Math.max(minReq, 0.9 + Math.pow(overlapRatio, 1.25) * (maxR * 1.45))
 
   const path = buildCircularFilletPath(x1, y1, er1, x2, y2, er2, filletR)
   if (!path) return null

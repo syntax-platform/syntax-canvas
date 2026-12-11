@@ -23,11 +23,7 @@ interface SpringNode {
 }
 
 function isFreeHandle(pt: DraggablePointSpec): boolean {
-  return (
-    pt.direction !== 'horizontal' &&
-    pt.direction !== 'vertical' &&
-    pt.direction !== 'line'
-  )
+  return pt.direction !== 'horizontal' && pt.direction !== 'vertical' && pt.direction !== 'line'
 }
 
 /**
@@ -50,9 +46,7 @@ export function useHandlePhysics(
 ): Record<string, VisualHandleState> {
   const m = compact ? HANDLE_METRICS.compact : HANDLE_METRICS.regular
   const nodesRef = useRef<Map<string, SpringNode>>(new Map())
-  const targetsRef = useRef<Map<string, { tx: number; ty: number; tDotR: number; free: boolean }>>(
-    new Map(),
-  )
+  const targetsRef = useRef<Map<string, { tx: number; ty: number; tDotR: number; free: boolean }>>(new Map())
   const rafRef = useRef<number | null>(null)
   const lastTsRef = useRef<number>(0)
   const vpKeyRef = useRef<string>('')
@@ -109,7 +103,7 @@ export function useHandlePhysics(
   }
 
   // Detect if any free handle just entered or exited proximity of another free handle
-  const freeIds = list.filter(isFreeHandle).map(p => p.id)
+  const freeIds = list.filter(isFreeHandle).map((p) => p.id)
   const mergeDistance = m.discRadius * 1.22
   if (mergeNearbyHandles && freeIds.length >= 2) {
     for (let i = 0; i < freeIds.length; i++) {
@@ -198,10 +192,7 @@ export function useHandlePhysics(
         const inViscousWindow = ts < node.viscousUntil
         let viscous = 0
         if (mergeNearbyHandles && peerD < mergeDistance) {
-          viscous = Math.max(
-            0,
-            Math.min(1, (mergeDistance - peerD) / mergeDistance),
-          )
+          viscous = Math.max(0, Math.min(1, (mergeDistance - peerD) / mergeDistance))
         }
         if (inViscousWindow) {
           viscous = Math.max(viscous, 0.85)
@@ -231,8 +222,7 @@ export function useHandlePhysics(
           Math.abs(tgt.ty - node.y) < 0.14 &&
           Math.abs(node.vx) < 0.8 &&
           Math.abs(node.vy) < 0.8
-        const radStill =
-          Math.abs(tgt.tDotR - node.dotR) < 0.04 && Math.abs(node.vDotR) < 0.4
+        const radStill = Math.abs(tgt.tDotR - node.dotR) < 0.04 && Math.abs(node.vDotR) < 0.4
 
         if (posStill) {
           node.x = tgt.tx
@@ -250,7 +240,7 @@ export function useHandlePhysics(
         }
       }
 
-      setTick(t => (t + 1) & 0x7fffffff)
+      setTick((t) => (t + 1) & 0x7fffffff)
 
       if (anyMoving) {
         rafRef.current = requestAnimationFrame(step)

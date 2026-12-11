@@ -108,6 +108,7 @@ export const plans: Catalog['plans'] = {
   courseDoorTitle: 'Esta porta',
   courseStudy: 'O Syntax é onde um curso é estudado.',
   courseMake: 'Esta porta é onde um curso é feito.',
-  courseShelves: 'Um curso compartilhado fica numa prateleira por escola, série ou matéria. Um curso privado fica fora das prateleiras.',
+  courseShelves:
+    'Um curso compartilhado fica numa prateleira por escola, série ou matéria. Um curso privado fica fora das prateleiras.',
   fontLimitAction: 'Fazer upgrade para fontes ilimitadas',
 }

@@ -25,8 +25,7 @@ export const settings: Catalog['settings'] = {
   accountTab: 'Conta',
   accountBlurb: 'Quem você é em cada canvas — e como voltar a entrar neste.',
   appearanceTitle: 'Aparência',
-  appearanceBlurb:
-    'Claro ou escuro neste navegador, e como o editor de cursos organiza seus painéis.',
+  appearanceBlurb: 'Claro ou escuro neste navegador, e como o editor de cursos organiza seus painéis.',
   syntaxTitle: 'Syntax',
   syntaxBlurb: 'A mesma pessoa. Estude no Syntax, ou faça um curso aqui.',
   syntaxSurfaceAria: 'Qual conta você está usando',

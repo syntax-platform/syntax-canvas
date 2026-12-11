@@ -102,7 +102,9 @@
 
 .bg-snap-dot {
   fill: var(--bg-snap-dot);
-  transition: r 120ms ease, fill 120ms ease;
+  transition:
+    r 120ms ease,
+    fill 120ms ease;
 }
 
 .bg-snap-dot.is-target {
@@ -133,7 +135,9 @@
 }
 
 .bg-anim-stroke {
-  transition: opacity 180ms ease, stroke-width 180ms ease;
+  transition:
+    opacity 180ms ease,
+    stroke-width 180ms ease;
 }
 
 .bg-line-draw {
@@ -172,17 +176,27 @@
 }
 
 @keyframes bgSnapFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes bgLineDrawIn {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes bgCoordPopIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

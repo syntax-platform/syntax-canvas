@@ -400,15 +400,15 @@ export function Home() {
             onScope={setScope}
           />
           <div className="syntax-bar-end">
-          {library ? (
-            <ConnectAiButton onClick={() => setShowConnect(true)} />
-          ) : (
-            <Button variant="primary" size="bar" className="syntax-new" onClick={createCanvas}>
-              <PlusIcon width={15} height={15} strokeWidth={1.75} />
-              {t('home.newCanvas')}
-            </Button>
-          )}
-          <AccountMenu face side="bottom" align="end" course />
+            {library ? (
+              <ConnectAiButton onClick={() => setShowConnect(true)} />
+            ) : (
+              <Button variant="primary" size="bar" className="syntax-new" onClick={createCanvas}>
+                <PlusIcon width={15} height={15} strokeWidth={1.75} />
+                {t('home.newCanvas')}
+              </Button>
+            )}
+            <AccountMenu face side="bottom" align="end" course />
           </div>
         </header>
 
@@ -419,9 +419,7 @@ export function Home() {
                 <div>
                   <h1>{t('settings.canvases')}</h1>
                   <p className="syntax-library-count">
-                    {canvases === null
-                      ? '…'
-                      : t('home.courseCount', { count: graphCourses.length + visible.length })}
+                    {canvases === null ? '…' : t('home.courseCount', { count: graphCourses.length + visible.length })}
                   </p>
                 </div>
                 <Button type="button" variant="primary" size="bar" className="syntax-new" onClick={startCourse}>
@@ -497,252 +495,207 @@ export function Home() {
               )}
             </div>
           ) : (
-          <div className="px-6 pt-8 md:px-8">
-            <h1 className="syntax-title">{t('settings.canvases')}</h1>
-            {currentWorkspace && !currentWorkspace.active && (
-              <Callout className="mb-5 flex max-w-[760px] flex-col gap-2 sm:flex-row sm:items-center">
-                <span className="flex-1">
-                  <b>{t('home.noPlanTitle', { name: currentWorkspace.name })}</b>{' '}
-                  {currentWorkspace.role !== 'owner' ? t('home.noPlanAskOwner') : t('home.noPlanChoose')}
-                </span>
-                {currentWorkspace.role === 'owner' && (
-                  <Button variant="primary" size="sm" onClick={() => setUpgrade({ workspaceId: currentWorkspace.id })}>
-                    {t('home.choosePlan')}
+            <div className="px-6 pt-8 md:px-8">
+              <h1 className="syntax-title">{t('settings.canvases')}</h1>
+              {currentWorkspace && !currentWorkspace.active && (
+                <Callout className="mb-5 flex max-w-[760px] flex-col gap-2 sm:flex-row sm:items-center">
+                  <span className="flex-1">
+                    <b>{t('home.noPlanTitle', { name: currentWorkspace.name })}</b>{' '}
+                    {currentWorkspace.role !== 'owner' ? t('home.noPlanAskOwner') : t('home.noPlanChoose')}
+                  </span>
+                  {currentWorkspace.role === 'owner' && (
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => setUpgrade({ workspaceId: currentWorkspace.id })}
+                    >
+                      {t('home.choosePlan')}
+                    </Button>
+                  )}
+                </Callout>
+              )}
+
+              {/* the list's own header: what is listed, and the controls that narrow it */}
+              <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">
+                {currentWorkspace && currentFolder ? (
+                  <nav aria-label={t('folders.pathAria')} className="flex min-w-0 flex-1 items-center gap-1 text-body">
+                    <Pressable
+                      layout="inline"
+                      focus="ring"
+                      className="min-w-0 shrink truncate text-ink-faint hover:text-ink"
+                      onClick={() => setScope(`ws:${currentWorkspace.id}`)}
+                    >
+                      <span className="truncate">{currentWorkspace.name}</span>
+                    </Pressable>
+                    {path.map((folder) => (
+                      <span key={folder.id} className="flex min-w-0 items-center gap-1">
+                        <ChevronRightIcon width={12} height={12} className="flex-none text-ink-faint" aria-hidden />
+                        {folder.id === currentFolder.id ? (
+                          <h2 className="truncate font-medium text-ink">{folder.name}</h2>
+                        ) : (
+                          <Pressable
+                            layout="inline"
+                            focus="ring"
+                            className="min-w-0 truncate text-ink-faint hover:text-ink"
+                            onClick={() => setScope(`ws:${currentWorkspace.id}/${folder.id}`)}
+                          >
+                            <span className="truncate">{folder.name}</span>
+                          </Pressable>
+                        )}
+                      </span>
+                    ))}
+                    <span className="ml-2 hidden flex-none items-center gap-1 text-ink-faint sm:flex">
+                      {currentFolder.access === 'none' && <LockIcon width={12} height={12} aria-hidden />}
+                      {accessSummary(currentFolder.access, currentWorkspace.name)}
+                    </span>
+                  </nav>
+                ) : (
+                  <h2 className="min-w-0 flex-1 truncate text-body font-medium text-ink">
+                    {currentWorkspace && listTitle}
+                    {currentWorkspace && (
+                      <span className="ml-2 font-normal text-ink-faint">
+                        {t('home.people', { count: currentWorkspace.memberCount })} ·{' '}
+                        {currentWorkspace.plan === 'team' && currentWorkspace.active
+                          ? t('home.teamPlan')
+                          : currentWorkspace.active
+                            ? t('home.sharedWorkspace')
+                            : t('home.noPlanYet')}
+                      </span>
+                    )}
+                  </h2>
+                )}
+                {mayAddFolder && (
+                  <Button size="sm" onClick={() => setNaming(currentFolder ? { parent: currentFolder } : {})}>
+                    <FolderPlusIcon width={14} height={14} className="text-ink-soft" /> {t('folders.newFolder')}
                   </Button>
                 )}
-              </Callout>
-            )}
-
-            {/* the list's own header: what is listed, and the controls that narrow it */}
-            <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">
-              {currentWorkspace && currentFolder ? (
-                <nav aria-label={t('folders.pathAria')} className="flex min-w-0 flex-1 items-center gap-1 text-body">
-                  <Pressable
-                    layout="inline"
-                    focus="ring"
-                    className="min-w-0 shrink truncate text-ink-faint hover:text-ink"
-                    onClick={() => setScope(`ws:${currentWorkspace.id}`)}
-                  >
-                    <span className="truncate">{currentWorkspace.name}</span>
-                  </Pressable>
-                  {path.map((folder) => (
-                    <span key={folder.id} className="flex min-w-0 items-center gap-1">
-                      <ChevronRightIcon width={12} height={12} className="flex-none text-ink-faint" aria-hidden />
-                      {folder.id === currentFolder.id ? (
-                        <h2 className="truncate font-medium text-ink">{folder.name}</h2>
-                      ) : (
-                        <Pressable
-                          layout="inline"
-                          focus="ring"
-                          className="min-w-0 truncate text-ink-faint hover:text-ink"
-                          onClick={() => setScope(`ws:${currentWorkspace.id}/${folder.id}`)}
-                        >
-                          <span className="truncate">{folder.name}</span>
-                        </Pressable>
-                      )}
-                    </span>
-                  ))}
-                  <span className="ml-2 hidden flex-none items-center gap-1 text-ink-faint sm:flex">
-                    {currentFolder.access === 'none' && <LockIcon width={12} height={12} aria-hidden />}
-                    {accessSummary(currentFolder.access, currentWorkspace.name)}
-                  </span>
-                </nav>
-              ) : (
-                <h2 className="min-w-0 flex-1 truncate text-body font-medium text-ink">
-                  {currentWorkspace && listTitle}
-                  {currentWorkspace && (
-                    <span className="ml-2 font-normal text-ink-faint">
-                      {t('home.people', { count: currentWorkspace.memberCount })} ·{' '}
-                      {currentWorkspace.plan === 'team' && currentWorkspace.active
-                        ? t('home.teamPlan')
-                        : currentWorkspace.active
-                          ? t('home.sharedWorkspace')
-                          : t('home.noPlanYet')}
-                    </span>
-                  )}
-                </h2>
-              )}
-              {mayAddFolder && (
-                <Button size="sm" onClick={() => setNaming(currentFolder ? { parent: currentFolder } : {})}>
-                  <FolderPlusIcon width={14} height={14} className="text-ink-soft" /> {t('folders.newFolder')}
-                </Button>
-              )}
-              {currentFolder && (
-                <Button size="sm" onClick={() => setSharingFolder(currentFolder)}>
-                  <ShareIcon width={14} height={14} className="text-ink-soft" /> {t('folders.share')}
-                </Button>
-              )}
-              {currentFolder?.manage && (
+                {currentFolder && (
+                  <Button size="sm" onClick={() => setSharingFolder(currentFolder)}>
+                    <ShareIcon width={14} height={14} className="text-ink-soft" /> {t('folders.share')}
+                  </Button>
+                )}
+                {currentFolder?.manage && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <IconButton
+                        size="md"
+                        variant="quiet"
+                        aria-label={t('folders.actionsAria', { name: currentFolder.name })}
+                      >
+                        <MoreHorizontalIcon className="size-4" />
+                      </IconButton>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" width="sm">
+                      <DropdownMenuItem onSelect={() => setNaming({ folder: currentFolder })}>
+                        <EditIcon className="size-4" /> {t('folders.rename')}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem tone="danger" onSelect={() => setDeletingFolder(currentFolder)}>
+                        <TrashIcon className="size-4" /> {t('folders.delete')}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <IconButton
-                      size="md"
-                      variant="quiet"
-                      aria-label={t('folders.actionsAria', { name: currentFolder.name })}
-                    >
-                      <MoreHorizontalIcon className="size-4" />
-                    </IconButton>
+                    <MenuButton aria-label={t('home.sortAria', { label: t(SORT_LABELS[sort]) })}>
+                      {t(SORT_LABELS[sort])}
+                    </MenuButton>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" width="sm">
-                    <DropdownMenuItem onSelect={() => setNaming({ folder: currentFolder })}>
-                      <EditIcon className="size-4" /> {t('folders.rename')}
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem tone="danger" onSelect={() => setDeletingFolder(currentFolder)}>
-                      <TrashIcon className="size-4" /> {t('folders.delete')}
-                    </DropdownMenuItem>
+                    <DropdownMenuRadioGroup value={sort} onValueChange={(next) => isSort(next) && setSort(next)}>
+                      {(Object.keys(SORT_LABELS) as Sort[]).map((key) => (
+                        <DropdownMenuRadioItem key={key} value={key}>
+                          {t(SORT_LABELS[key])}
+                        </DropdownMenuRadioItem>
+                      ))}
+                    </DropdownMenuRadioGroup>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              )}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <MenuButton aria-label={t('home.sortAria', { label: t(SORT_LABELS[sort]) })}>
-                    {t(SORT_LABELS[sort])}
-                  </MenuButton>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" width="sm">
-                  <DropdownMenuRadioGroup value={sort} onValueChange={(next) => isSort(next) && setSort(next)}>
-                    {(Object.keys(SORT_LABELS) as Sort[]).map((key) => (
-                      <DropdownMenuRadioItem key={key} value={key}>
-                        {t(SORT_LABELS[key])}
-                      </DropdownMenuRadioItem>
-                    ))}
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <SegmentedIcons
-                className="flex-none"
-                aria-label={t('home.viewAria')}
-                value={view}
-                onValueChange={(next) => setView(next as 'grid' | 'list')}
-              >
-                <SegmentedIconItem value="grid" aria-label={t('home.gridView')}>
-                  <GridIcon width={14} height={14} />
-                </SegmentedIconItem>
-                <SegmentedIconItem value="list" aria-label={t('home.listView')}>
-                  <ListIcon width={14} height={14} />
-                </SegmentedIconItem>
-              </SegmentedIcons>
-            </div>
-
-            {shownFolders.length > 0 && (
-              <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-2.5 xs:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
-                {shownFolders.map((folder) => (
-                  <Pressable
-                    key={folder.id}
-                    className="flex min-w-0 items-center gap-2.5 rounded-card bg-surface px-3.5 py-3 shadow-ring transition-shadow hover:shadow-ring-hover"
-                    onClick={() => setScope(`ws:${folder.workspaceId}/${folder.id}`)}
-                  >
-                    <FolderIcon size="rail" className="flex-none text-ink-soft" aria-hidden />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-body font-medium text-ink">{folder.name}</span>
-                      <span className="block truncate text-caption text-ink-faint">
-                        {t('folders.canvasCount', { count: folder.canvasCount })}
-                      </span>
-                    </span>
-                    {folder.access === 'none' && (
-                      <LockIcon
-                        width={12}
-                        height={12}
-                        className="flex-none text-ink-faint"
-                        aria-label={t('folders.private')}
-                      />
-                    )}
-                  </Pressable>
-                ))}
+                <SegmentedIcons
+                  className="flex-none"
+                  aria-label={t('home.viewAria')}
+                  value={view}
+                  onValueChange={(next) => setView(next as 'grid' | 'list')}
+                >
+                  <SegmentedIconItem value="grid" aria-label={t('home.gridView')}>
+                    <GridIcon width={14} height={14} />
+                  </SegmentedIconItem>
+                  <SegmentedIconItem value="list" aria-label={t('home.listView')}>
+                    <ListIcon width={14} height={14} />
+                  </SegmentedIconItem>
+                </SegmentedIcons>
               </div>
-            )}
 
-            {empty ? (
-              <EmptyState
-                className="mt-5"
-                title={t('home.emptyTitle')}
-                description={t('home.emptyDescription')}
-                action={
-                  <Button variant="primary" onClick={createCanvas}>
-                    {t('home.createCanvas')}
-                  </Button>
-                }
-              />
-            ) : canvases !== null && visible.length === 0 ? (
-              shownFolders.length ? null : (
-                <p className="mt-7 text-copy text-ink-soft">
-                  {currentFolder ? t('folders.emptyFolder') : t('home.nothingHere')}
-                </p>
-              )
-            ) : view === 'grid' ? (
-              <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3.5 xs:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] md:gap-[18px]">
-                {canvases === null && [0, 1, 2, 3].map((i) => <Skeleton key={i} index={i} shape="tile" aspect="5/3" />)}
-                {visible.map((c) => (
-                  <Tile key={c.id}>
-                    <Pressable onClick={() => open(c.id, c.name)}>
-                      <TileCover aspect="5/3">
-                        <FramePreview frameId={c.previewFrameId} empty={t('community.noPreview')} />
-                      </TileCover>
-                      <TileBody className="flex items-center gap-2.5">
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate text-lead font-medium">{c.name}</div>
-                          <Meta
-                            canvas={c}
-                            onClaim={reload}
-                            workspace={scopedWorkspace ? undefined : workspaceName(c.workspaceId)}
-                          />
-                        </div>
-                        <PeopleStack canvas={c} />
-                      </TileBody>
-                    </Pressable>
-                    <CanvasActions
-                      canvas={c}
-                      duplicating={duplicatingId === c.id}
-                      onShare={() => share(c)}
-                      onDuplicate={() => duplicate(c)}
-                      onRename={() => setRenameCanvas(c)}
-                      onMove={workspaces.length && canManage(c) ? () => setMoveCanvas(c) : undefined}
-                      onMoveToFolder={c.workspaceId && canManage(c) ? () => setFolderMove(c) : undefined}
-                      onDelete={canManage(c) ? () => setDeleteCanvas(c) : undefined}
-                    />
-                  </Tile>
-                ))}
-                {canvases !== null && (
-                  <Pressable
-                    className="grid min-h-[132px] place-items-center content-center gap-2.5 rounded-panel border border-dashed border-line p-6 text-lead text-ink-faint transition-colors duration-normal ease-out-quad hover:border-ink-faint hover:text-ink motion-reduce:transition-none xs:min-h-full"
-                    aria-label={t('home.createNewCanvasAria')}
-                    onClick={createCanvas}
-                  >
-                    <span className="grid size-7 place-items-center rounded-full bg-surface text-ink-soft shadow-ring">
-                      <PlusIcon width={14} height={14} />
-                    </span>
-                    {t('home.newCanvas')}
-                  </Pressable>
-                )}
-              </div>
-            ) : (
-              <div className="mt-4 overflow-hidden rounded-panel border border-line bg-surface shadow-card">
-                {visible.map((c) => (
-                  <div
-                    key={c.id}
-                    className="group flex w-full items-center border-b border-line-soft transition-colors last:border-b-0 hover:bg-paper"
-                  >
+              {shownFolders.length > 0 && (
+                <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-2.5 xs:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
+                  {shownFolders.map((folder) => (
                     <Pressable
-                      className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2.5 md:gap-[13px] md:px-3.5 md:py-[9px]"
-                      onClick={() => open(c.id, c.name)}
+                      key={folder.id}
+                      className="flex min-w-0 items-center gap-2.5 rounded-card bg-surface px-3.5 py-3 shadow-ring transition-shadow hover:shadow-ring-hover"
+                      onClick={() => setScope(`ws:${folder.workspaceId}/${folder.id}`)}
                     >
-                      <FrameThumb frameId={c.previewFrameId} />
-                      <span className="min-w-0 flex-1 truncate text-lead font-medium">{c.name}</span>
-                      <span className="hidden w-[82px] flex-none text-caption text-ink-faint sm:block">
-                        {t('home.frames', { count: c.frameCount })}
+                      <FolderIcon size="rail" className="flex-none text-ink-soft" aria-hidden />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-body font-medium text-ink">{folder.name}</span>
+                        <span className="block truncate text-caption text-ink-faint">
+                          {t('folders.canvasCount', { count: folder.canvasCount })}
+                        </span>
                       </span>
-                      <span className="hidden w-[72px] flex-none xs:flex">
-                        <PeopleStack canvas={c} />
-                      </span>
-                      <span className="w-auto flex-none text-right text-caption text-ink-faint md:w-[66px]">
-                        {timeAgo(c.updatedAt)}
-                      </span>
+                      {folder.access === 'none' && (
+                        <LockIcon
+                          width={12}
+                          height={12}
+                          className="flex-none text-ink-faint"
+                          aria-label={t('folders.private')}
+                        />
+                      )}
                     </Pressable>
-                    <div className="mr-3 flex-none md:mr-3.5">
+                  ))}
+                </div>
+              )}
+
+              {empty ? (
+                <EmptyState
+                  className="mt-5"
+                  title={t('home.emptyTitle')}
+                  description={t('home.emptyDescription')}
+                  action={
+                    <Button variant="primary" onClick={createCanvas}>
+                      {t('home.createCanvas')}
+                    </Button>
+                  }
+                />
+              ) : canvases !== null && visible.length === 0 ? (
+                shownFolders.length ? null : (
+                  <p className="mt-7 text-copy text-ink-soft">
+                    {currentFolder ? t('folders.emptyFolder') : t('home.nothingHere')}
+                  </p>
+                )
+              ) : view === 'grid' ? (
+                <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3.5 xs:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] md:gap-[18px]">
+                  {canvases === null &&
+                    [0, 1, 2, 3].map((i) => <Skeleton key={i} index={i} shape="tile" aspect="5/3" />)}
+                  {visible.map((c) => (
+                    <Tile key={c.id}>
+                      <Pressable onClick={() => open(c.id, c.name)}>
+                        <TileCover aspect="5/3">
+                          <FramePreview frameId={c.previewFrameId} empty={t('community.noPreview')} />
+                        </TileCover>
+                        <TileBody className="flex items-center gap-2.5">
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate text-lead font-medium">{c.name}</div>
+                            <Meta
+                              canvas={c}
+                              onClaim={reload}
+                              workspace={scopedWorkspace ? undefined : workspaceName(c.workspaceId)}
+                            />
+                          </div>
+                          <PeopleStack canvas={c} />
+                        </TileBody>
+                      </Pressable>
                       <CanvasActions
                         canvas={c}
-                        compact
                         duplicating={duplicatingId === c.id}
                         onShare={() => share(c)}
                         onDuplicate={() => duplicate(c)}
@@ -751,12 +704,62 @@ export function Home() {
                         onMoveToFolder={c.workspaceId && canManage(c) ? () => setFolderMove(c) : undefined}
                         onDelete={canManage(c) ? () => setDeleteCanvas(c) : undefined}
                       />
+                    </Tile>
+                  ))}
+                  {canvases !== null && (
+                    <Pressable
+                      className="grid min-h-[132px] place-items-center content-center gap-2.5 rounded-panel border border-dashed border-line p-6 text-lead text-ink-faint transition-colors duration-normal ease-out-quad hover:border-ink-faint hover:text-ink motion-reduce:transition-none xs:min-h-full"
+                      aria-label={t('home.createNewCanvasAria')}
+                      onClick={createCanvas}
+                    >
+                      <span className="grid size-7 place-items-center rounded-full bg-surface text-ink-soft shadow-ring">
+                        <PlusIcon width={14} height={14} />
+                      </span>
+                      {t('home.newCanvas')}
+                    </Pressable>
+                  )}
+                </div>
+              ) : (
+                <div className="mt-4 overflow-hidden rounded-panel border border-line bg-surface shadow-card">
+                  {visible.map((c) => (
+                    <div
+                      key={c.id}
+                      className="group flex w-full items-center border-b border-line-soft transition-colors last:border-b-0 hover:bg-paper"
+                    >
+                      <Pressable
+                        className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2.5 md:gap-[13px] md:px-3.5 md:py-[9px]"
+                        onClick={() => open(c.id, c.name)}
+                      >
+                        <FrameThumb frameId={c.previewFrameId} />
+                        <span className="min-w-0 flex-1 truncate text-lead font-medium">{c.name}</span>
+                        <span className="hidden w-[82px] flex-none text-caption text-ink-faint sm:block">
+                          {t('home.frames', { count: c.frameCount })}
+                        </span>
+                        <span className="hidden w-[72px] flex-none xs:flex">
+                          <PeopleStack canvas={c} />
+                        </span>
+                        <span className="w-auto flex-none text-right text-caption text-ink-faint md:w-[66px]">
+                          {timeAgo(c.updatedAt)}
+                        </span>
+                      </Pressable>
+                      <div className="mr-3 flex-none md:mr-3.5">
+                        <CanvasActions
+                          canvas={c}
+                          compact
+                          duplicating={duplicatingId === c.id}
+                          onShare={() => share(c)}
+                          onDuplicate={() => duplicate(c)}
+                          onRename={() => setRenameCanvas(c)}
+                          onMove={workspaces.length && canManage(c) ? () => setMoveCanvas(c) : undefined}
+                          onMoveToFolder={c.workspaceId && canManage(c) ? () => setFolderMove(c) : undefined}
+                          onDelete={canManage(c) ? () => setDeleteCanvas(c) : undefined}
+                        />
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </DashContent>
       </DashMain>

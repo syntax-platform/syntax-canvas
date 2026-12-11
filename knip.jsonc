@@ -34,6 +34,8 @@
   // An export only its own module uses is reported too: drop the `export` keyword instead.
   "ignoreExportsUsedInFile": false,
   "ignoreDependencies": [
+    // run by the pre-commit hook through `bunx`, which the husky plugin does not read
+    "lint-staged",
     // the VS Code extension host provides it at run time (types from @types/vscode)
     "vscode",
     // doop-storybook drives whichever of these the user's own project has installed

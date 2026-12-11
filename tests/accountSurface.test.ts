@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { SYNTAX_DEV_URL, SYNTAX_STUDY_URL, readSurface, syntaxDoorUrl, syntaxStudyUrl, writeSurface } from '../src/lib/accountSurface'
+import {
+  SYNTAX_DEV_URL,
+  SYNTAX_STUDY_URL,
+  readSurface,
+  syntaxDoorUrl,
+  syntaxStudyUrl,
+  writeSurface,
+} from '../src/lib/accountSurface'
 
 function memory() {
   const bag = new Map<string, string>()

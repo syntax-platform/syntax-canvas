@@ -171,6 +171,3 @@ export const barPillIconBtn =
 export const barGhostBtn = 'h-9 rounded-pill bg-surface px-3.5 text-body font-medium hover:bg-paper-deep'
 export const barIconBtn = 'size-9 rounded-pill bg-surface hover:bg-paper-deep disabled:opacity-40'
 export const barPrimaryBtn = 'h-9 rounded-pill px-3.5 text-body font-medium'
-/** The primary action in the docked bar, where the pills are flat: the
- *  same 30px as the actions beside it. */
-export const barPrimaryCompactBtn = 'h-[30px] gap-[7px] rounded-control px-2.5 text-label font-medium'

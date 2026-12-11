@@ -8,9 +8,9 @@ import type { SyntaxCourse } from '../course/courses'
 import { SYNTAX_DEV_URL, SYNTAX_STUDY_URL } from './accountSurface'
 import { readIntent, type SyntaxIntent } from './syntaxIntent'
 
-export const BRIDGE_PROTOCOL = 1
+const BRIDGE_PROTOCOL = 1
 
-export type BridgeTheme = 'light' | 'dark'
+type BridgeTheme = 'light' | 'dark'
 
 /** Syntax's origins this build trusts: the study site, Syntax dev, and any address the build names. */
 export function trustedSyntaxOrigins(configured: string | undefined): string[] {
@@ -82,7 +82,13 @@ export function startSyntaxBridge({ win, origins, onTheme, onIntent }: BridgeOpt
 
   const onMessage = (event: MessageEvent) => {
     if (event.source !== win.parent || !origins.includes(event.origin)) return
-    const data = event.data as { type?: unknown; theme?: unknown; protocol?: unknown; intent?: unknown; opening?: unknown } | null
+    const data = event.data as {
+      type?: unknown
+      theme?: unknown
+      protocol?: unknown
+      intent?: unknown
+      opening?: unknown
+    } | null
     if (!data || typeof data !== 'object') return
     const theme = data.theme === 'dark' || data.theme === 'light' ? data.theme : null
     if (data.type === 'syntax.hello' && data.protocol === BRIDGE_PROTOCOL) {

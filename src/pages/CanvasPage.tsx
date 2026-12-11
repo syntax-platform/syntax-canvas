@@ -13,14 +13,7 @@ import { connect, disconnect, sendWs } from '../lib/ws'
 import { api, createCanvasBeside } from '../lib/api'
 import { navigate } from '../App'
 import { ConnectAiButton, SyntaxWord } from '../components/CourseBar'
-import {
-  BarPill,
-  TopBar,
-  TopBarTitle,
-  barIconBtn,
-  barPillBtn,
-  barPillIconBtn,
-} from '../components/TopBar'
+import { BarPill, TopBar, TopBarTitle, barIconBtn, barPillBtn, barPillIconBtn } from '../components/TopBar'
 import { LivePresence } from '../components/LivePresence'
 import { claimNewCanvas, ensureTab, openExternal } from '../lib/desktop'
 import { Stage } from '../components/Stage'
@@ -42,7 +35,6 @@ import { MobilePanelTabs, SideRail } from '../components/SideRail'
 import { LayersPanel, LayersRailToggle } from '../components/LayersPanel'
 import { MobileGuestSheet } from '../components/MobileGuestSheet'
 import { useCanvasAppBanner } from '../lib/nativeApp'
-import { noteActiveDay } from '../lib/githubStar'
 import { ErrorBoundary } from '../components/ui/error-boundary'
 import { AccessBanner } from '../components/AccessBanner'
 import { ShareModal } from '../components/ShareModal'
@@ -241,10 +233,6 @@ export function CanvasPage({
   const prototypeMode = useStore((s) => s.prototypeMode)
   const [panelWidths, setPanelWidths] = useState(readPanelWidths)
   const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth)
-  /* a day spent editing a canvas counts toward Home's GitHub star ask (StarCard) */
-  useEffect(() => {
-    if (editorReady) noteActiveDay()
-  }, [editorReady])
   useEffect(() => {
     const updateWidth = () => setViewportWidth(window.innerWidth)
     window.addEventListener('resize', updateWidth)
@@ -918,9 +906,7 @@ export function CanvasPage({
               </Badge>
             )}
           </BarPill>
-          {!connected && (
-            <span className="whitespace-nowrap text-accent-ink">{t('canvas.reconnecting')}</span>
-          )}
+          {!connected && <span className="whitespace-nowrap text-accent-ink">{t('canvas.reconnecting')}</span>}
         </div>
         {/* the presence pill takes the bar's true centre from 1180px; below
             that the actions need it, so the pill sits in the room between the
@@ -959,14 +945,10 @@ export function CanvasPage({
           {/* the bar's one black action — it opens the MCP connection modal;
               an agent connected through a view or comment link could not
               change anything, so readers are not offered it */}
-          {!readOnly && (
-            <ConnectAiButton onClick={openConnect} />
-          )}
+          {!readOnly && <ConnectAiButton onClick={openConnect} />}
         </div>
         <div className="ml-auto hidden shrink-0 items-center gap-1.5 max-md:flex">
-          {!readOnly && (
-            <ConnectAiButton onClick={openConnect} />
-          )}
+          {!readOnly && <ConnectAiButton onClick={openConnect} />}
           <Tooltip label={t('canvas.canvasActions')} side="bottom" align="end">
             <Button
               variant="ghost"

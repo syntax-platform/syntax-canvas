@@ -67,7 +67,14 @@ describe('Simplify on the selected piece', () => {
     await act(async () => {
       button?.click()
     })
-    expect(mocks.addCard).toHaveBeenCalledWith('c1', expect.stringContaining('Slope'), expect.any(Array), [], expect.anything(), undefined)
+    expect(mocks.addCard).toHaveBeenCalledWith(
+      'c1',
+      expect.stringContaining('Slope'),
+      expect.any(Array),
+      [],
+      expect.anything(),
+      undefined,
+    )
     expect(useStore.getState().composerDrafts.c1).toBe('keep this')
   })
 

@@ -18,25 +18,6 @@ export function libraryAttention(status: CanvasLibrary | null): { unpublished: n
   }
 }
 
-/** Just the status, for chrome that only marks that something waits (the tab's dot). */
-export function useLibraryStatus(canvasId: string | undefined): CanvasLibrary | null {
-  const tick = useStore((s) => s.libraryTick)
-  const components = useStore((s) => s.canvas?.components)
-  const [loaded, setLoaded] = useState<{ canvasId: string; status: CanvasLibrary } | null>(null)
-  useEffect(() => {
-    if (!canvasId) return
-    let live = true
-    api
-      .canvasLibrary(canvasId)
-      .then((status) => live && setLoaded({ canvasId, status }))
-      .catch(console.error)
-    return () => {
-      live = false
-    }
-  }, [canvasId, tick, components])
-  return loaded && loaded.canvasId === canvasId ? loaded.status : null
-}
-
 export function useCanvasLibrary(canvasId: string, canEdit: boolean) {
   const tick = useStore((s) => s.libraryTick)
   const components = useStore((s) => s.canvas?.components)

@@ -2,7 +2,7 @@
 
 export type GeoColor = 'blue' | 'teal' | 'amber' | 'violet' | 'green' | 'red' | 'muted' | 'ink'
 
-export type GeoPoint = {
+type GeoPoint = {
   id: string
   x: number
   y: number
@@ -14,7 +14,7 @@ export type GeoPoint = {
   group?: string
 }
 
-export type GeoSegment = {
+type GeoSegment = {
   from: [number, number]
   to: [number, number]
   color?: GeoColor
@@ -38,7 +38,7 @@ export type GeoLine = {
   group?: string
 }
 
-export type GeoPolygon = {
+type GeoPolygon = {
   vertices: [number, number][]
   color?: GeoColor
   fillOpacity?: number
@@ -46,7 +46,7 @@ export type GeoPolygon = {
   group?: string
 }
 
-export type GeoCircle = {
+type GeoCircle = {
   cx: number
   cy: number
   r: number
@@ -57,7 +57,7 @@ export type GeoCircle = {
   group?: string
 }
 
-export type GeoRightAngle = {
+type GeoRightAngle = {
   vertex: [number, number]
   dir1: [number, number]
   dir2: [number, number]
@@ -66,7 +66,7 @@ export type GeoRightAngle = {
   group?: string
 }
 
-export type GeoRiseRun = {
+type GeoRiseRun = {
   from: [number, number]
   to: [number, number]
   color?: GeoColor

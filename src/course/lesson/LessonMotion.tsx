@@ -97,14 +97,14 @@ function TurningPointGraph() {
   return (
     <MotionGraph
       caption={`The peak is at ${peak}`}
-      onDrag={x => setPeak(x)}
+      onDrag={(x) => setPeak(x)}
       point={{
         id: 'peak',
         x: peak,
         y: 4,
         label: 'peak',
         direction: 'horizontal',
-        constrain: nx => [clamp(Math.round(nx), 1, 7), 4],
+        constrain: (nx) => [clamp(Math.round(nx), 1, 7), 4],
       }}
       scene={{
         xMin: 0,
@@ -128,14 +128,14 @@ function AreaGraph() {
   return (
     <MotionGraph
       caption={`Area ${time * 2}, the distance`}
-      onDrag={x => setTime(x)}
+      onDrag={(x) => setTime(x)}
       point={{
         id: 'area',
         x: time,
         y: 2,
         label: 'area',
         direction: 'horizontal',
-        constrain: nx => [clamp(Math.round(nx), 1, 8), 2],
+        constrain: (nx) => [clamp(Math.round(nx), 1, 8), 2],
       }}
       scene={{
         xMin: 0,
@@ -144,7 +144,18 @@ function AreaGraph() {
         yMax: 4,
         showGrid: false,
         showAxisNumbers: true,
-        polygons: [{ vertices: [[0, 0], [time, 0], [time, 2], [0, 2]], color: 'blue', fillOpacity: 0.2 }],
+        polygons: [
+          {
+            vertices: [
+              [0, 0],
+              [time, 0],
+              [time, 2],
+              [0, 2],
+            ],
+            color: 'blue',
+            fillOpacity: 0.2,
+          },
+        ],
         segments: [{ from: [0, 2], to: [time, 2], color: 'blue', width: 3 }],
       }}
     />
@@ -216,14 +227,14 @@ function OneTripGraph() {
   return (
     <MotionGraph
       caption={`One trip, ${along} along the path`}
-      onDrag={x => setAlong(x)}
+      onDrag={(x) => setAlong(x)}
       point={{
         id: 'along',
         x: along,
         y: along <= 4 ? (along / 4) * 3 : 3 + ((along - 4) / 4) * -2,
         label: 'distance',
         direction: 'horizontal',
-        constrain: nx => {
+        constrain: (nx) => {
           const x = clamp(Math.round(nx), 0, 8)
           const y = x <= 4 ? (x / 4) * 3 : 3 + ((x - 4) / 4) * -2
           return [x, y]

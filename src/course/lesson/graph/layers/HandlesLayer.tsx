@@ -23,11 +23,7 @@ import { CHEVRON_LEFT, CHEVRON_RIGHT, HANDLE_METRICS, resolveColor } from '../to
 import type { VisualHandleState } from '../useHandlePhysics'
 
 function isDirectionalHandle(pt: DraggablePointSpec): boolean {
-  return (
-    pt.direction === 'horizontal' ||
-    pt.direction === 'vertical' ||
-    pt.direction === 'line'
-  )
+  return pt.direction === 'horizontal' || pt.direction === 'vertical' || pt.direction === 'line'
 }
 
 /**
@@ -64,11 +60,11 @@ export function HandlesLayer({
   onHandleKeyDown?: (e: ReactKeyboardEvent<SVGGElement>, pt: DraggablePointSpec) => void
 }) {
   const m = vp.scale < 22 ? HANDLE_METRICS.compact : HANDLE_METRICS.regular
-  const draggableIds = new Set((draggables ?? []).map(d => d.id))
+  const draggableIds = new Set((draggables ?? []).map((d) => d.id))
   const list = draggables ?? []
 
   // Resolve visual state for every draggable handle
-  const resolved = list.map(pt => {
+  const resolved = list.map((pt) => {
     const isDir = isDirectionalHandle(pt)
     const vis = visualHandles[pt.id]
     const x = vis ? vis.x : vp.toPxX(pt.x)
@@ -79,7 +75,7 @@ export function HandlesLayer({
   })
 
   // Compute outer membrane & inner nucleus telophase unions for free 2D handles
-  const freeItems = resolved.filter(item => !item.isDir)
+  const freeItems = resolved.filter((item) => !item.isDir)
   const outerUnions: Array<{
     i: number
     j: number
@@ -101,14 +97,8 @@ export function HandlesLayer({
         outerUnions.push({ i, j, ...union })
         outerMergedIds.add(a.pt.id)
         outerMergedIds.add(b.pt.id)
-        shadowAttenuation.set(
-          a.pt.id,
-          Math.max(shadowAttenuation.get(a.pt.id) ?? 0, union.mergeT),
-        )
-        shadowAttenuation.set(
-          b.pt.id,
-          Math.max(shadowAttenuation.get(b.pt.id) ?? 0, union.mergeT),
-        )
+        shadowAttenuation.set(a.pt.id, Math.max(shadowAttenuation.get(a.pt.id) ?? 0, union.mergeT))
+        shadowAttenuation.set(b.pt.id, Math.max(shadowAttenuation.get(b.pt.id) ?? 0, union.mergeT))
       }
     }
   }
@@ -163,7 +153,7 @@ export function HandlesLayer({
     <>
       {/* Static Points Layer */}
       <g data-layer="static-points" pointerEvents="none">
-        {(scene.points ?? []).map(pt => {
+        {(scene.points ?? []).map((pt) => {
           if (draggableIds.has(pt.id)) return null
           const x = vp.toPxX(pt.x)
           const y = vp.toPxY(pt.y)
@@ -173,17 +163,8 @@ export function HandlesLayer({
 
           return (
             <g key={`pt-${pt.id}`} opacity={opacity} className="bg-anim-opacity">
-              {pt.emphasis && !pt.dim && (
-                <circle cx={x} cy={y} r={r + 4.5} fill={col} opacity={0.14} />
-              )}
-              <circle
-                cx={x}
-                cy={y}
-                r={r}
-                fill={col}
-                stroke="var(--bg-surface)"
-                strokeWidth={1.75}
-              />
+              {pt.emphasis && !pt.dim && <circle cx={x} cy={y} r={r + 4.5} fill={col} opacity={0.14} />}
+              <circle cx={x} cy={y} r={r} fill={col} stroke="var(--bg-surface)" strokeWidth={1.75} />
             </g>
           )
         })}
@@ -191,21 +172,10 @@ export function HandlesLayer({
         {/* Ghost preview points */}
         {ghost && ghost.kind === 'point' && (
           <g>
-            <circle
-              cx={vp.toPxX(ghost.x)}
-              cy={vp.toPxY(ghost.y)}
-              r={10}
-              className="bg-ghost-aura"
-            />
-            <circle
-              cx={vp.toPxX(ghost.x)}
-              cy={vp.toPxY(ghost.y)}
-              r={4.8}
-              className="bg-ghost-dot"
-            />
+            <circle cx={vp.toPxX(ghost.x)} cy={vp.toPxY(ghost.y)} r={10} className="bg-ghost-aura" />
+            <circle cx={vp.toPxX(ghost.x)} cy={vp.toPxY(ghost.y)} r={4.8} className="bg-ghost-dot" />
           </g>
         )}
-
       </g>
 
       {/* Interactive original Handles Layer */}
@@ -213,7 +183,7 @@ export function HandlesLayer({
         <g data-layer="handles">
           {/* 1. Soft radial shadows (blended smoothly so merged cells never double-darken) */}
           <g pointerEvents="none">
-            {resolved.map(item => {
+            {resolved.map((item) => {
               const atten = shadowAttenuation.get(item.pt.id) ?? 0
               const op = 1 - 0.55 * atten
               return (
@@ -246,23 +216,17 @@ export function HandlesLayer({
             ))}
           </g>
           <g pointerEvents="none">
-            {freeItems.map(item => {
+            {freeItems.map((item) => {
               if (outerMergedIds.has(item.pt.id)) return null
               return (
-                <circle
-                  key={`mem-${item.pt.id}`}
-                  cx={item.x}
-                  cy={item.y}
-                  r={m.discRadius}
-                  className="bg-drag-disc"
-                />
+                <circle key={`mem-${item.pt.id}`} cx={item.x} cy={item.y} r={m.discRadius} className="bg-drag-disc" />
               )
             })}
           </g>
           <g className="bg-drag-disc-group" pointerEvents="none">
             {resolved
-              .filter(item => item.isDir)
-              .map(item => {
+              .filter((item) => item.isDir)
+              .map((item) => {
                 const pillRotateDeg =
                   item.pt.direction === 'vertical'
                     ? 90
@@ -270,10 +234,7 @@ export function HandlesLayer({
                       ? -(item.pt.lineAngleDeg ?? 0)
                       : 0
                 return (
-                  <g
-                    key={`pill-${item.pt.id}`}
-                    transform={`translate(${item.x} ${item.y}) rotate(${pillRotateDeg})`}
-                  >
+                  <g key={`pill-${item.pt.id}`} transform={`translate(${item.x} ${item.y}) rotate(${pillRotateDeg})`}>
                     <rect
                       x={-m.pillWidth / 2}
                       y={-m.pillHeight / 2}
@@ -290,8 +251,8 @@ export function HandlesLayer({
           {/* Directional chevrons above membrane */}
           <g pointerEvents="none">
             {resolved
-              .filter(item => item.isDir)
-              .map(item => {
+              .filter((item) => item.isDir)
+              .map((item) => {
                 const pillRotateDeg =
                   item.pt.direction === 'vertical'
                     ? 90
@@ -299,10 +260,7 @@ export function HandlesLayer({
                       ? -(item.pt.lineAngleDeg ?? 0)
                       : 0
                 return (
-                  <g
-                    key={`chev-${item.pt.id}`}
-                    transform={`translate(${item.x} ${item.y}) rotate(${pillRotateDeg})`}
-                  >
+                  <g key={`chev-${item.pt.id}`} transform={`translate(${item.x} ${item.y}) rotate(${pillRotateDeg})`}>
                     <path
                       d={CHEVRON_LEFT}
                       fill="none"
@@ -338,22 +296,14 @@ export function HandlesLayer({
                 )}
               </g>
             ))}
-            {orderedResolved.map(item => {
+            {orderedResolved.map((item) => {
               if (!item.isDir && nucleusMergedIds.has(item.pt.id)) return null
-              return (
-                <circle
-                  key={`nuc-${item.pt.id}`}
-                  cx={item.x}
-                  cy={item.y}
-                  r={item.dotR}
-                  fill={item.col}
-                />
-              )
+              return <circle key={`nuc-${item.pt.id}`} cx={item.x} cy={item.y} r={item.dotR} fill={item.col} />
             })}
           </g>
 
           {/* 4. Interactive Hit Targets (pressed handle last so it stays on top) */}
-          {orderedResolved.map(item => {
+          {orderedResolved.map((item) => {
             const isPressed = pressedId === item.pt.id
             const isOtherDragging = pressedId !== null && !isPressed
             return (
@@ -370,8 +320,8 @@ export function HandlesLayer({
                 style={{
                   cursor: isPressed ? 'grabbing' : isOtherDragging ? 'default' : 'grab',
                 }}
-                onPointerDown={e => onHandlePointerDown(e, item.pt)}
-                onKeyDown={e => onHandleKeyDown?.(e, item.pt)}
+                onPointerDown={(e) => onHandlePointerDown(e, item.pt)}
+                onKeyDown={(e) => onHandleKeyDown?.(e, item.pt)}
               >
                 <circle cx={item.x} cy={item.y} r={m.hitRadius} fill="transparent" />
               </g>

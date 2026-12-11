@@ -64,14 +64,7 @@ function boxInsidePenalty(b: Box, vp: Viewport): number {
   return p
 }
 
-function distToLineInfPx(
-  px: number,
-  py: number,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-): number {
+function distToLineInfPx(px: number, py: number, x1: number, y1: number, x2: number, y2: number): number {
   const dx = x2 - x1
   const dy = y2 - y1
   const len = Math.hypot(dx, dy)
@@ -90,16 +83,16 @@ export function computeLabelLayout(
 
   // Obstacle points (static points + draggable handles with larger exclusion radius)
   const obstacles: { x: number; y: number; r: number }[] = []
-  const dragMap = new Set((draggables ?? []).map(d => d.id))
+  const dragMap = new Set((draggables ?? []).map((d) => d.id))
 
-  ;(draggables ?? []).forEach(d => {
+  ;(draggables ?? []).forEach((d) => {
     obstacles.push({
       x: vp.toPxX(d.x),
       y: vp.toPxY(d.y),
       r: mode === 'interactive' ? 24 : 9,
     })
   })
-  ;(scene.points ?? []).forEach(p => {
+  ;(scene.points ?? []).forEach((p) => {
     if (dragMap.has(p.id)) return
     obstacles.push({
       x: vp.toPxX(p.x),
@@ -145,7 +138,7 @@ export function computeLabelLayout(
     segsPx.push({ x1, y1, x2, y2, idx })
   })
 
-  ;(scene.segments ?? []).forEach(s => {
+  ;(scene.segments ?? []).forEach((s) => {
     segsPx.push({
       x1: vp.toPxX(s.from[0]),
       y1: vp.toPxY(s.from[1]),
@@ -154,7 +147,7 @@ export function computeLabelLayout(
     })
   })
 
-  ;(scene.polygons ?? []).forEach(poly => {
+  ;(scene.polygons ?? []).forEach((poly) => {
     const verts = poly.vertices
     for (let i = 0; i < verts.length; i++) {
       const a = verts[i]
@@ -224,7 +217,7 @@ export function computeLabelLayout(
     isDraggable: boolean
   }[] = []
 
-  ;(draggables ?? []).forEach(d => {
+  ;(draggables ?? []).forEach((d) => {
     if (!d.label) return
     allPointSpecs.push({
       id: `pt-${d.id}`,
@@ -237,20 +230,16 @@ export function computeLabelLayout(
     })
   })
 
-  ;(scene.points ?? []).forEach(p => {
+  ;(scene.points ?? []).forEach((p) => {
     if (dragMap.has(p.id)) return
-    const text = p.showCoords
-      ? p.label
-        ? `${p.label}${fmtCoord(p.x, p.y)}`
-        : fmtCoord(p.x, p.y)
-      : p.label ?? ''
+    const text = p.showCoords ? (p.label ? `${p.label}${fmtCoord(p.x, p.y)}` : fmtCoord(p.x, p.y)) : (p.label ?? '')
     if (!text) return
     allPointSpecs.push({
       id: `pt-${p.id}`,
       x: p.x,
       y: p.y,
       text,
-      color: p.dim ? 'muted' : p.color ?? 'ink',
+      color: p.dim ? 'muted' : (p.color ?? 'ink'),
       dim: p.dim,
       group: p.group,
       isDraggable: false,
@@ -273,18 +262,19 @@ export function computeLabelLayout(
     const px = vp.toPxX(pt.x)
     const py = vp.toPxY(pt.y)
     // Skip labels for points outside visible bounds
-    if (
-      px < vp.plotX - 10 ||
-      px > vp.plotX + vp.plotW + 10 ||
-      py < vp.plotY - 10 ||
-      py > vp.plotY + vp.plotH + 10
-    ) {
+    if (px < vp.plotX - 10 || px > vp.plotX + vp.plotW + 10 || py < vp.plotY - 10 || py > vp.plotY + vp.plotH + 10) {
       continue
     }
 
     const fontSize = pt.dim ? 12 : 13.5
     const dist = pt.isDraggable ? 27 : 13.5
-    let best = { x: px, y: py - dist, anchor: 'middle' as 'start' | 'middle' | 'end', cost: Infinity, box: estimateLabelBox(px, py - dist, pt.text, fontSize, 'middle') }
+    let best = {
+      x: px,
+      y: py - dist,
+      anchor: 'middle' as 'start' | 'middle' | 'end',
+      cost: Infinity,
+      box: estimateLabelBox(px, py - dist, pt.text, fontSize, 'middle'),
+    }
 
     for (const d of dirs) {
       const lx = px + d.dx * dist
@@ -315,7 +305,7 @@ export function computeLabelLayout(
   // ---------------------------------------------------------------------------
   // 2. Place Line Labels (with automatic Collinear Convergence Merging!)
   // ---------------------------------------------------------------------------
-  const labeledLines = clippedLines.filter(l => Boolean(l.label))
+  const labeledLines = clippedLines.filter((l) => Boolean(l.label))
   const consumed = new Set<number>()
 
   for (let i = 0; i < labeledLines.length; i++) {
@@ -434,7 +424,7 @@ export function computeLabelLayout(
       x: best.x,
       y: best.y,
       text: seg.label,
-      color: seg.dim ? 'muted' : seg.color ?? 'blue',
+      color: seg.dim ? 'muted' : (seg.color ?? 'blue'),
       dim: seg.dim,
       group: seg.group,
       kind: 'segment',
@@ -459,7 +449,7 @@ export function computeLabelLayout(
     const y2 = vp.toPxY(y2m)
     const cx = x2
     const cy = y1
-    const color = rr.dim ? 'muted' : rr.color ?? 'teal'
+    const color = rr.dim ? 'muted' : (rr.color ?? 'teal')
 
     if (Math.abs(dxm) > 1e-6 && Math.abs(x2 - x1) > 20) {
       const runText = `run ${fmtNum(dxm)}`
@@ -526,7 +516,7 @@ export function computeLabelLayout(
       x: lx,
       y: ly,
       text: c.label,
-      color: c.dim ? 'muted' : c.color ?? 'blue',
+      color: c.dim ? 'muted' : (c.color ?? 'blue'),
       dim: c.dim,
       group: c.group,
       kind: 'circle',

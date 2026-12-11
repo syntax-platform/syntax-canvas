@@ -126,62 +126,62 @@ export function Community() {
 
         <DashContent className="px-0 pt-0 md:px-0 md:pt-0">
           <div className="syntax-library">
-          <header className="syntax-library-head">
-            <h1>{t('community.title')}</h1>
-            <p className="syntax-library-count">
-              {items === null ? '…' : t('community.subtitle', { count: items.length })}
-            </p>
-          </header>
-          <div className="flex flex-wrap items-center gap-3">
-            <SearchField
-              ref={searchRef}
-              className="min-w-0 max-w-[360px] flex-1"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t('community.searchGallery')}
-              aria-label={t('community.searchGallery')}
-            />
-            <Segmented
-              className="flex-none"
-              aria-label={t('community.sort')}
-              value={sort}
-              onValueChange={(next) => setSort(next as Sort)}
-            >
-              <SegmentedItem value="trending">{t('community.trending')}</SegmentedItem>
-              <SegmentedItem value="newest">{t('community.newest')}</SegmentedItem>
-            </Segmented>
-          </div>
+            <header className="syntax-library-head">
+              <h1>{t('community.title')}</h1>
+              <p className="syntax-library-count">
+                {items === null ? '…' : t('community.subtitle', { count: items.length })}
+              </p>
+            </header>
+            <div className="flex flex-wrap items-center gap-3">
+              <SearchField
+                ref={searchRef}
+                className="min-w-0 max-w-[360px] flex-1"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t('community.searchGallery')}
+                aria-label={t('community.searchGallery')}
+              />
+              <Segmented
+                className="flex-none"
+                aria-label={t('community.sort')}
+                value={sort}
+                onValueChange={(next) => setSort(next as Sort)}
+              >
+                <SegmentedItem value="trending">{t('community.trending')}</SegmentedItem>
+                <SegmentedItem value="newest">{t('community.newest')}</SegmentedItem>
+              </Segmented>
+            </div>
 
-          <div className="flex flex-col gap-8">
-            {COMMUNITY_CATEGORIES.map((cat) => {
-              const onShelf = visible.filter((item) => item.category === cat)
-              return (
-                <section key={cat} aria-label={t(CATEGORY_LABEL[cat])}>
-                  <h2 className="syntax-shelf">{t(CATEGORY_LABEL[cat])}</h2>
-                  <p className="syntax-library-count">{t(SHELF_LINE[cat])}</p>
-                  {items === null ? (
-                    <div className="mt-4">
-                      <Skeleton index={0} shape="tile" aspect="16/10" />
-                    </div>
-                  ) : onShelf.length === 0 ? (
-                    <p className="text-copy text-ink-faint">{t('community.shelfEmpty')}</p>
-                  ) : (
-                    <div className="mt-4 grid gap-3.5">
-                      {onShelf.map((item) => (
-                        <GalleryCard
-                          key={item.id}
-                          item={item}
-                          copying={copyingId === item.id}
-                          onOpen={() => setOpen(item)}
-                          onCopy={() => copy(item)}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </section>
-              )
-            })}
-          </div>
+            <div className="flex flex-col gap-8">
+              {COMMUNITY_CATEGORIES.map((cat) => {
+                const onShelf = visible.filter((item) => item.category === cat)
+                return (
+                  <section key={cat} aria-label={t(CATEGORY_LABEL[cat])}>
+                    <h2 className="syntax-shelf">{t(CATEGORY_LABEL[cat])}</h2>
+                    <p className="syntax-library-count">{t(SHELF_LINE[cat])}</p>
+                    {items === null ? (
+                      <div className="mt-4">
+                        <Skeleton index={0} shape="tile" aspect="16/10" />
+                      </div>
+                    ) : onShelf.length === 0 ? (
+                      <p className="text-copy text-ink-faint">{t('community.shelfEmpty')}</p>
+                    ) : (
+                      <div className="mt-4 grid gap-3.5">
+                        {onShelf.map((item) => (
+                          <GalleryCard
+                            key={item.id}
+                            item={item}
+                            copying={copyingId === item.id}
+                            onOpen={() => setOpen(item)}
+                            onCopy={() => copy(item)}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                )
+              })}
+            </div>
           </div>
         </DashContent>
       </DashMain>

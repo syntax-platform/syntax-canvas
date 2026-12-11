@@ -2,7 +2,7 @@ import { nanoid } from 'nanoid'
 import { activeBridge } from '../lib/syntaxBridge'
 
 /** A lesson is one designed graph. `kind` is which graph the lesson page draws. */
-export type LessonKind = 'cm-1' | 'cm-2' | 'cm-3' | 'cm-4' | 'cm-5' | 'cm-6' | 'cm-7' | 'cm-8'
+type LessonKind = 'cm-1' | 'cm-2' | 'cm-3' | 'cm-4' | 'cm-5' | 'cm-6' | 'cm-7' | 'cm-8'
 
 export type CourseLesson = {
   id: string

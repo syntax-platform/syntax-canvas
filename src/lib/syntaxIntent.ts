@@ -66,7 +66,9 @@ export function pathFor(intent: SyntaxIntent): string {
   if (intent.kind === 'connect-ai') return CONNECT_AI_PATH
   const course = listCourses().find((item) => toCourseDoc(item).id === intent.courseId)
   if (course) return `/course/${course.id}`
-  console.warn(`[syntax-canvas] Syntax asked to edit course "${intent.courseId}", which is not in this Canvas account. Opening Home.`)
+  console.warn(
+    `[syntax-canvas] Syntax asked to edit course "${intent.courseId}", which is not in this Canvas account. Opening Home.`,
+  )
   return '/'
 }
 

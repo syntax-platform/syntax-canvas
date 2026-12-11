@@ -20,7 +20,7 @@ export function LabelsLayer({
   return (
     <>
       <g data-layer="function-labels" pointerEvents="none">
-        {labels.map(lbl => {
+        {labels.map((lbl) => {
           if (activeDragBadge && lbl.id === `pt-${activeDragBadge.id}`) return null
 
           let opacity = 1

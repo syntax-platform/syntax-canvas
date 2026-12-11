@@ -50,13 +50,7 @@ export function ConnectAiButton({ onClick }: { onClick: () => void }) {
 }
 
 /** Courses, Yours, and Shared. Shelves are not a tab. */
-export function CourseBar({
-  active,
-  onScope,
-}: {
-  active: CourseTab | null
-  onScope?: (scope: HomeScope) => void
-}) {
+export function CourseBar({ active, onScope }: { active: CourseTab | null; onScope?: (scope: HomeScope) => void }) {
   const t = useT()
   const slotRef = useRef<HTMLDivElement>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
@@ -144,33 +138,35 @@ export function CourseBar({
         </Pressable>
       )}
       <div ref={scrollerRef} className="syntax-tab-scroller">
-      <nav ref={rowRef} aria-label={t('rail.navigation')} className="syntax-tabs">
-        {slider && (
-          <span
-            className={cn('syntax-tab-slider', !slider.animate && 'is-instant')}
-            style={{ width: slider.width, transform: `translate3d(${slider.left}px, 0, 0)` }}
-            aria-hidden
-          />
-        )}
-        {TABS.map((tab) => {
-          const on = active === tab
-          return (
-            <Pressable
-              key={tab}
-              ref={(node) => {
-                tabRefs.current[tab] = node
-              }}
-              focus="ring"
-              layout="inline"
-              aria-current={on ? 'page' : undefined}
-              className={cn('syntax-tab transition-colors duration-normal ease-out-quad motion-reduce:transition-none')}
-              onClick={() => go(tab)}
-            >
-              {label[tab]}
-            </Pressable>
-          )
-        })}
-      </nav>
+        <nav ref={rowRef} aria-label={t('rail.navigation')} className="syntax-tabs">
+          {slider && (
+            <span
+              className={cn('syntax-tab-slider', !slider.animate && 'is-instant')}
+              style={{ width: slider.width, transform: `translate3d(${slider.left}px, 0, 0)` }}
+              aria-hidden
+            />
+          )}
+          {TABS.map((tab) => {
+            const on = active === tab
+            return (
+              <Pressable
+                key={tab}
+                ref={(node) => {
+                  tabRefs.current[tab] = node
+                }}
+                focus="ring"
+                layout="inline"
+                aria-current={on ? 'page' : undefined}
+                className={cn(
+                  'syntax-tab transition-colors duration-normal ease-out-quad motion-reduce:transition-none',
+                )}
+                onClick={() => go(tab)}
+              >
+                {label[tab]}
+              </Pressable>
+            )
+          })}
+        </nav>
       </div>
       {edges.right && (
         <Pressable

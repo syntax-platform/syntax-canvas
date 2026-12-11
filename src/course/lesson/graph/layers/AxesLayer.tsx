@@ -42,19 +42,13 @@ export function AxesLayer({
   const yNumAnchor = yAxisX < plotX + 22 ? 'start' : 'end'
 
   return (
-    <g
-      data-layer="axes"
-      data-scene-graph-name="axes"
-      className="bg-axes-layer"
-    >
+    <g data-layer="axes" data-scene-graph-name="axes" className="bg-axes-layer">
       {/* Live snap lattice: crisp r=2 dots that appear ONLY while a drag handle is pressed */}
       {snapDots && snapDots.length > 0 && (
         <g className="bg-snap-lattice" aria-hidden="true">
           {snapDots.map(([sx, sy], i) => {
             const isTarget =
-              activeSnapPt !== null &&
-              Math.abs(activeSnapPt[0] - sx) < 1e-4 &&
-              Math.abs(activeSnapPt[1] - sy) < 1e-4
+              activeSnapPt !== null && Math.abs(activeSnapPt[0] - sx) < 1e-4 && Math.abs(activeSnapPt[1] - sy) < 1e-4
             return (
               <circle
                 key={i}
@@ -71,7 +65,7 @@ export function AxesLayer({
       {/* Gridlines (skipping x=0 and y=0 exactly like original) */}
       {showGrid && (
         <g className="bg-grid-lines">
-          {xTicks.map(x => {
+          {xTicks.map((x) => {
             const px = toPxX(x)
             return (
               <line
@@ -86,7 +80,7 @@ export function AxesLayer({
               />
             )
           })}
-          {yTicks.map(y => {
+          {yTicks.map((y) => {
             const py = toPxY(y)
             return (
               <line
@@ -108,7 +102,7 @@ export function AxesLayer({
       {hasXAxis && (
         <g data-scene-graph-name="x-axis">
           <g>
-            {xTicks.map(x => {
+            {xTicks.map((x) => {
               const px = toPxX(x)
               return (
                 <line
@@ -154,7 +148,7 @@ export function AxesLayer({
       {hasYAxis && (
         <g data-scene-graph-name="y-axis">
           <g>
-            {yTicks.map(y => {
+            {yTicks.map((y) => {
               const py = toPxY(y)
               return (
                 <line
@@ -201,8 +195,8 @@ export function AxesLayer({
         <g className="bg-tick-labels">
           {hasXAxis &&
             xTicks
-              .filter(x => Math.abs(Math.round(x / labelStep) * labelStep - x) < 1e-6)
-              .map(x => {
+              .filter((x) => Math.abs(Math.round(x / labelStep) * labelStep - x) < 1e-6)
+              .map((x) => {
                 const px = toPxX(x)
                 // Avoid colliding with the Y-axis arrow or plot edges
                 if (px < plotX + 6 || px > plotX + plotW - 10) return null
@@ -221,8 +215,8 @@ export function AxesLayer({
               })}
           {hasYAxis &&
             yTicks
-              .filter(y => Math.abs(Math.round(y / labelStep) * labelStep - y) < 1e-6)
-              .map(y => {
+              .filter((y) => Math.abs(Math.round(y / labelStep) * labelStep - y) < 1e-6)
+              .map((y) => {
                 const py = toPxY(y)
                 if (py < plotY + 8 || py > plotY + plotH - 8) return null
                 return (

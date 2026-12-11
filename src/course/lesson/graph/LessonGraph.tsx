@@ -18,7 +18,7 @@ import { HandlesLayer } from './layers/HandlesLayer'
 import { useHandlePhysics } from './useHandlePhysics'
 import './lessonGraph.css'
 
-export type GraphSoundCue = 'drag-started' | 'drag-released' | 'grid-snap'
+type GraphSoundCue = 'drag-started' | 'drag-released' | 'grid-snap'
 
 export type LessonGraphProps = {
   scene: GeoScene
@@ -53,8 +53,7 @@ export function LessonGraph({
   animateDrawIn = false,
   emptyMessage = null,
 }: LessonGraphProps) {
-  const mode: GraphMode =
-    explicitMode ?? (draggablePoints && draggablePoints.length > 0 ? 'interactive' : 'display')
+  const mode: GraphMode = explicitMode ?? (draggablePoints && draggablePoints.length > 0 ? 'interactive' : 'display')
 
   const rawUid = useId()
   const uid = rawUid.replace(/[^a-zA-Z0-9_-]/g, '')
@@ -65,7 +64,7 @@ export function LessonGraph({
 
   const [pressedId, setPressedId] = useState<string | null>(null)
   useEffect(() => {
-    if (pressedId && !draggablePoints?.some(d => d.id === pressedId)) {
+    if (pressedId && !draggablePoints?.some((d) => d.id === pressedId)) {
       dragSessionRef.current = null
       setPressedId(null)
       setDragOffset({ dx: 0, dy: 0 })
@@ -83,25 +82,19 @@ export function LessonGraph({
     lastSnappedY: number
   } | null>(null)
 
-  const vp = useMemo(
-    () => buildViewport(scene, mode, draggablePoints),
-    [scene, mode, draggablePoints],
-  )
+  const vp = useMemo(() => buildViewport(scene, mode, draggablePoints), [scene, mode, draggablePoints])
 
-  const labels = useMemo(
-    () => computeLabelLayout(scene, vp, mode, draggablePoints),
-    [scene, vp, mode, draggablePoints],
-  )
+  const labels = useMemo(() => computeLabelLayout(scene, vp, mode, draggablePoints), [scene, vp, mode, draggablePoints])
 
   const hasMultipleGroups = useMemo(() => {
     const groups = new Set<string>()
-    scene.lines?.forEach(l => l.group && groups.add(l.group))
-    scene.segments?.forEach(s => s.group && groups.add(s.group))
+    scene.lines?.forEach((l) => l.group && groups.add(l.group))
+    scene.segments?.forEach((s) => s.group && groups.add(s.group))
     return groups.size >= 2
   }, [scene.lines, scene.segments])
 
   const pressedPoint = useMemo(
-    () => (pressedId ? draggablePoints?.find(d => d.id === pressedId) ?? null : null),
+    () => (pressedId ? (draggablePoints?.find((d) => d.id === pressedId) ?? null) : null),
     [pressedId, draggablePoints],
   )
 
@@ -110,16 +103,9 @@ export function LessonGraph({
     return computeSnapLattice(vp, pressedPoint, snapToGrid)
   }, [mode, pressedPoint, vp, snapToGrid])
 
-  const visualHandles = useHandlePhysics(
-    draggablePoints,
-    vp,
-    pressedId,
-    dragOffset,
-    vp.scale < 22,
-    mergeNearbyHandles,
-  )
+  const visualHandles = useHandlePhysics(draggablePoints, vp, pressedId, dragOffset, vp.scale < 22, mergeNearbyHandles)
 
-  const activeGroup = pressedId ? null : externalFocusGroup ?? hoverGroup
+  const activeGroup = pressedId ? null : (externalFocusGroup ?? hoverGroup)
 
   useEffect(() => {
     onFocusGroupChange?.(activeGroup)
@@ -130,16 +116,10 @@ export function LessonGraph({
     if (!svg) return null
     const rect = svg.getBoundingClientRect()
     if (rect.width < 1 || rect.height < 1) return null
-    return [
-      ((clientX - rect.left) / rect.width) * vp.width,
-      ((clientY - rect.top) / rect.height) * vp.height,
-    ]
+    return [((clientX - rect.left) / rect.width) * vp.width, ((clientY - rect.top) / rect.height) * vp.height]
   }
 
-  const handleHandlePointerDown = (
-    e: ReactPointerEvent<SVGGElement>,
-    pt: DraggablePointSpec,
-  ) => {
+  const handleHandlePointerDown = (e: ReactPointerEvent<SVGGElement>, pt: DraggablePointSpec) => {
     if (mode !== 'interactive' || e.button !== 0 || dragSessionRef.current) return
     e.stopPropagation()
     e.preventDefault()
@@ -180,7 +160,7 @@ export function LessonGraph({
     const session = dragSessionRef.current
     if (session && pressedId === session.id) {
       if (e.pointerId !== session.pointerId) return
-      const pt = draggablePoints?.find(d => d.id === session.id)
+      const pt = draggablePoints?.find((d) => d.id === session.id)
       if (!pt) return
 
       const clampedPxX = Math.max(vp.plotX, Math.min(vp.plotX + vp.plotW, svgX - session.grabOffX))
@@ -198,20 +178,11 @@ export function LessonGraph({
           sx = Math.round(rawMathX / snapToGrid) * snapToGrid
           sy = Math.round(rawMathY / snapToGrid) * snapToGrid
         }
-        sx = Math.max(
-          Math.ceil(vp.bounds.xMin * 2) / 2,
-          Math.min(Math.floor(vp.bounds.xMax * 2) / 2, sx),
-        )
-        sy = Math.max(
-          Math.ceil(vp.bounds.yMin * 2) / 2,
-          Math.min(Math.floor(vp.bounds.yMax * 2) / 2, sy),
-        )
+        sx = Math.max(Math.ceil(vp.bounds.xMin * 2) / 2, Math.min(Math.floor(vp.bounds.xMax * 2) / 2, sx))
+        sy = Math.max(Math.ceil(vp.bounds.yMin * 2) / 2, Math.min(Math.floor(vp.bounds.yMax * 2) / 2, sy))
       }
 
-      if (
-        Math.abs(sx - session.lastSnappedX) > 1e-6 ||
-        Math.abs(sy - session.lastSnappedY) > 1e-6
-      ) {
+      if (Math.abs(sx - session.lastSnappedX) > 1e-6 || Math.abs(sy - session.lastSnappedY) > 1e-6) {
         session.lastSnappedX = sx
         session.lastSnappedY = sy
         onDragPoint?.(pt.id, sx, sy)
@@ -264,7 +235,7 @@ export function LessonGraph({
     let bestDist = 20
     let currentGroupDist = Infinity
 
-    ;(scene.lines ?? []).forEach(line => {
+    ;(scene.lines ?? []).forEach((line) => {
       if (!line.group) return
       const clip = clipLineToBounds(line, vp.bounds)
       if (!clip) return
@@ -285,7 +256,7 @@ export function LessonGraph({
       }
     })
 
-    ;(scene.segments ?? []).forEach(seg => {
+    ;(scene.segments ?? []).forEach((seg) => {
       if (!seg.group) return
       const d = distPointToSegmentPx(
         svgX,
@@ -372,12 +343,7 @@ export function LessonGraph({
       >
         <defs>
           <clipPath id={clipPathId}>
-            <rect
-              x={vp.plotX}
-              y={vp.plotY}
-              width={vp.plotW}
-              height={vp.plotH}
-            />
+            <rect x={vp.plotX} y={vp.plotY} width={vp.plotW} height={vp.plotH} />
           </clipPath>
 
           <radialGradient id={shadowId}>

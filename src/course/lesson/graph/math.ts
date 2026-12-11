@@ -4,7 +4,7 @@ import type { GeoColor, GeoLine, GeoScene } from './geoTypes'
 
 export type GraphMode = 'interactive' | 'display'
 
-export type DraggableConstraintKind = 'free' | 'horizontal' | 'vertical' | 'line'
+type DraggableConstraintKind = 'free' | 'horizontal' | 'vertical' | 'line'
 
 export type DraggablePointSpec = {
   id: string
@@ -66,16 +66,8 @@ export function fmtCoord(x: number, y: number): string {
   return `(${fmtNum(x)}, ${fmtNum(y)})`
 }
 
-export function computeBounds(
-  scene: GeoScene,
-  draggables?: DraggablePointSpec[],
-): Bounds {
-  if (
-    scene.xMin !== undefined &&
-    scene.xMax !== undefined &&
-    scene.yMin !== undefined &&
-    scene.yMax !== undefined
-  ) {
+function computeBounds(scene: GeoScene, draggables?: DraggablePointSpec[]): Bounds {
+  if (scene.xMin !== undefined && scene.xMax !== undefined && scene.yMin !== undefined && scene.yMax !== undefined) {
     return {
       xMin: scene.xMin,
       xMax: scene.xMax,
@@ -93,18 +85,18 @@ export function computeBounds(
     }
   }
 
-  scene.points?.forEach(p => add(p.x, p.y))
-  draggables?.forEach(p => add(p.x, p.y))
-  scene.segments?.forEach(s => {
+  scene.points?.forEach((p) => add(p.x, p.y))
+  draggables?.forEach((p) => add(p.x, p.y))
+  scene.segments?.forEach((s) => {
     add(s.from[0], s.from[1])
     add(s.to[0], s.to[1])
   })
-  scene.polygons?.forEach(poly => poly.vertices.forEach(([x, y]) => add(x, y)))
-  scene.circles?.forEach(c => {
+  scene.polygons?.forEach((poly) => poly.vertices.forEach(([x, y]) => add(x, y)))
+  scene.circles?.forEach((c) => {
     add(c.cx - c.r, c.cy - c.r)
     add(c.cx + c.r, c.cy + c.r)
   })
-  scene.riseRuns?.forEach(r => {
+  scene.riseRuns?.forEach((r) => {
     add(r.from[0], r.from[1])
     add(r.to[0], r.to[1])
   })
@@ -133,11 +125,7 @@ export function computeBounds(
  * - Display mode adapts canvas height cleanly to the scene's data aspect ratio
  *   (clamped between 270px and 366px tall) so static quiz/worked diagrams feel balanced and calm.
  */
-export function buildViewport(
-  scene: GeoScene,
-  mode: GraphMode,
-  draggables?: DraggablePointSpec[],
-): Viewport {
+export function buildViewport(scene: GeoScene, mode: GraphMode, draggables?: DraggablePointSpec[]): Viewport {
   const b = computeBounds(scene, draggables)
   const width = 380
   const padLeft = 26
@@ -224,12 +212,7 @@ export function clipLineToBounds(
   const pts: [number, number][] = []
 
   const pushUnique = (x: number, y: number) => {
-    if (
-      x < b.xMin - 1e-6 ||
-      x > b.xMax + 1e-6 ||
-      y < b.yMin - 1e-6 ||
-      y > b.yMax + 1e-6
-    ) {
+    if (x < b.xMin - 1e-6 || x > b.xMax + 1e-6 || y < b.yMin - 1e-6 || y > b.yMax + 1e-6) {
       return
     }
     if (!pts.some(([px, py]) => Math.hypot(px - x, py - y) < 1e-4)) {
@@ -265,14 +248,7 @@ export function clipLineToBounds(
 /**
  * Perpendicular pixel distance from point (px, py) to segment (x1, y1)-(x2, y2).
  */
-export function distPointToSegmentPx(
-  px: number,
-  py: number,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-): number {
+export function distPointToSegmentPx(px: number, py: number, x1: number, y1: number, x2: number, y2: number): number {
   const dx = x2 - x1
   const dy = y2 - y1
   const lenSq = dx * dx + dy * dy
@@ -346,4 +322,3 @@ export function computeSnapLattice(
   }
   return dots
 }
-

@@ -23,7 +23,7 @@ export function LessonDistanceGraph() {
             y: 0,
             label: 'distance',
             direction: 'horizontal',
-            constrain: nx => [Math.min(10, Math.max(0, nx)), 0],
+            constrain: (nx) => [Math.min(10, Math.max(0, nx)), 0],
           },
         ]}
         onDragPoint={(_id, next) => setDistance(next)}
