@@ -25,7 +25,10 @@ describe('what Syntax asked for', () => {
   it('reads the three intents and refuses anything else', () => {
     expect(readIntent({ kind: 'new-course' })).toEqual({ kind: 'new-course' })
     expect(readIntent({ kind: 'connect-ai' })).toEqual({ kind: 'connect-ai' })
-    expect(readIntent({ kind: 'edit-course', courseId: 'canvas-x' })).toEqual({ kind: 'edit-course', courseId: 'canvas-x' })
+    expect(readIntent({ kind: 'edit-course', courseId: 'canvas-x' })).toEqual({
+      kind: 'edit-course',
+      courseId: 'canvas-x',
+    })
     expect(readIntent({ kind: 'edit-course' })).toBeNull()
     expect(readIntent({ kind: 'delete-everything' })).toBeNull()
     expect(readIntent(null)).toBeNull()
@@ -42,9 +45,11 @@ describe('what Syntax asked for', () => {
     const onIntent = vi.fn()
     startSyntaxBridge({ win, origins: [SYNTAX], onTheme: vi.fn(), onIntent })
     const hello = { type: 'syntax.hello', protocol: 1, theme: 'light', intent: { kind: 'new-course' }, opening: 'op-1' }
-    listeners.forEach((fn) => fn({ data: hello, origin: 'https://elsewhere.example', source: parent } as MessageEvent))
+    listeners.forEach((fn) =>
+      fn({ data: hello, origin: 'https://elsewhere.example', source: parent } as unknown as MessageEvent),
+    )
     expect(onIntent).not.toHaveBeenCalled()
-    listeners.forEach((fn) => fn({ data: hello, origin: SYNTAX, source: parent } as MessageEvent))
+    listeners.forEach((fn) => fn({ data: hello, origin: SYNTAX, source: parent } as unknown as MessageEvent))
     expect(onIntent).toHaveBeenCalledWith({ kind: 'new-course' }, 'op-1')
   })
 
@@ -60,7 +65,9 @@ describe('what Syntax asked for', () => {
     const made = pathFor({ kind: 'new-course' })
     expect(made).toMatch(/^\/course\//)
     const existing = createCourse('Slopes')
-    expect(pathFor({ kind: 'edit-course', courseId: toCourseDoc(existing).id as string })).toBe(`/course/${existing.id}`)
+    expect(pathFor({ kind: 'edit-course', courseId: toCourseDoc(existing).id as string })).toBe(
+      `/course/${existing.id}`,
+    )
     expect(pathFor({ kind: 'connect-ai' })).toBe(CONNECT_AI_PATH)
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     expect(pathFor({ kind: 'edit-course', courseId: 'canvas-missing' })).toBe('/')

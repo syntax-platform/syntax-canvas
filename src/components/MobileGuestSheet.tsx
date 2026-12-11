@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { useT } from '../lib/i18n'
 import { AuthPage } from '../pages/AuthPage'
+import { syntaxSignIn } from '../lib/clerkSignIn'
+import { SyntaxSignIn } from '../syntax/SyntaxSignIn'
 import { Button } from './ui/button'
 import { Pressable } from './ui/pressable'
 import { XIcon } from './ui/icons'
@@ -94,7 +96,7 @@ export function MobileGuestSheet({
           }}
         >
           <SheetTitle className="sr-only">{t('canvas.accountOptions')}</SheetTitle>
-          <AuthPage initialMode={mode} inSheet />
+          {syntaxSignIn ? <SyntaxSignIn initialMode={mode} inSheet /> : <AuthPage initialMode={mode} inSheet />}
           <SheetClose asChild>
             <Button
               ref={closeButton}

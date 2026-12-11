@@ -8,6 +8,8 @@ import { CanvasPage } from './pages/CanvasPage'
 import { CoursePage } from './pages/CoursePage'
 import { PrototypePage } from './pages/PrototypePage'
 import { AuthPage } from './pages/AuthPage'
+import { SyntaxSignIn } from './syntax/SyntaxSignIn'
+import { syntaxSignIn, useClerkLink } from './lib/clerkSignIn'
 import { DesktopHandoff } from './pages/DesktopHandoff'
 import { EditorConnect } from './pages/EditorConnect'
 import { useSyntaxIntent } from './lib/syntaxIntent'
@@ -66,6 +68,8 @@ export function App() {
   const [route, setRoute] = useState(location.pathname + location.search)
   const path = route.split('?')[0]!
   const { data: session, isPending } = authClient.useSession()
+  /* with Syntax's Clerk: busy while Clerk loads or a Canvas session is opened for it */
+  const clerkLink = useClerkLink()
   // Better Auth marks signed-out refetches pending too. Only the first
   // lookup needs a loading screen; later checks must preserve the open form.
   const [sessionChecked, setSessionChecked] = useState(!isPending)
@@ -152,7 +156,7 @@ export function App() {
     if (localAgentUser) return startLocalAgent(localAgentUser)
   }, [localAgentUser])
 
-  if (isPending && !sessionChecked)
+  if ((isPending && !sessionChecked) || clerkLink.state === 'busy')
     return (
       <>
         <ShellDragBar />
@@ -210,7 +214,11 @@ export function App() {
     return (
       <>
         <ShellDragBar />
-        <AuthPage initialMode={guestAuth ?? undefined} />
+        {syntaxSignIn ? (
+          <SyntaxSignIn initialMode={guestAuth ?? undefined} />
+        ) : (
+          <AuthPage initialMode={guestAuth ?? undefined} />
+        )}
       </>
     )
 

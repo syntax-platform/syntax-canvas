@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import './lib/posthog'
 import { App } from './App'
+import { SyntaxClerkProvider } from './lib/clerkSignIn'
 import { initDesktopShell } from './lib/desktop'
 import { TooltipProvider } from './components/ui/tooltip'
 import { ErrorBoundary } from './components/ui/error-boundary'
@@ -45,7 +46,10 @@ void Promise.all([initLocale(), localSignIn]).then(() =>
       <TooltipProvider>
         {/* the last resort: a failure no inner boundary caught */}
         <ErrorBoundary>
-          <App />
+          {/* signs in with Syntax's Clerk application when this build has its key */}
+          <SyntaxClerkProvider>
+            <App />
+          </SyntaxClerkProvider>
         </ErrorBoundary>
         <UpdateCard />
       </TooltipProvider>

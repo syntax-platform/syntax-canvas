@@ -135,6 +135,7 @@ import * as ingest from './ingest.ts'
 import * as agentKeys from './agentKeys.ts'
 import * as mcpConnections from './mcpConnections.ts'
 import { mountEditorPublicRoutes, mountEditorSessionRoutes } from './editorConnect.ts'
+import { mountClerkSessionRoute } from './clerkSession.ts'
 import { mountCliPublicRoutes, mountCliSessionRoutes } from './cliConnect.ts'
 import * as backgrounds from './backgrounds.ts'
 import { serveIcon } from './iconProxy.ts'
@@ -1297,6 +1298,8 @@ for (const extension of extensions) {
 app.use(express.json({ limit: '10mb' }))
 app.use(emptyBodyByDefault)
 mountEditorPublicRoutes(app)
+/* Clerk on both: a Clerk session token becomes Canvas's session (server/clerkSession.ts) */
+mountClerkSessionRoute(app)
 mountCliPublicRoutes(app)
 /* agent keys, not browser sessions: ahead of the session gate on /api */
 mountAgentApi(app)

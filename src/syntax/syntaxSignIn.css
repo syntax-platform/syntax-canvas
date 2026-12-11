@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Canvas's signed-out screen: Syntax's Sign In window (syntax-platform/syntax
+   src/site/account/signInWindow.css), standing on the page instead of over a
+   dimmed site, and with one fade instead of the CRT opening. Measures, frame,
+   capsule and the wide two-column layout match Syntax's.
+   ========================================================================== */
+
+.sx-csi {
+  --csi-line: color-mix(in srgb, #000 10%, var(--sx-bg));
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sx-space-4);
+  background-color: var(--sx-tint-1);
+  color: var(--sx-ink);
+  font-family: var(--sx-font-sans);
+  line-height: var(--sx-leading-body);
+}
+
+.dark .sx-csi {
+  --csi-line: color-mix(in srgb, #fff 13%, var(--sx-bg));
+}
+
+/* Inside the phone guest sheet the sheet is the page. */
+.sx-csi.sx-csi-sheet {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.sx-csi-window {
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 2 * var(--sx-space-4));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 2px solid var(--csi-line);
+  border-radius: var(--sx-radius-tab);
+  background-color: var(--sx-bg);
+  animation: sx-csi-in var(--sx-dur-base) var(--sx-ease-out) both;
+}
+
+.sx-csi-sheet .sx-csi-window {
+  border: 0;
+  max-height: none;
+}
+
+.sx-csi-bar {
+  display: flex;
+  justify-content: center;
+  padding: 14px 14px 0;
+}
+
+.sx-csi-main {
+  padding: 20px 28px 24px;
+}
+
+/* --- The capsule (syntax src/site/components/capsule/capsule.css) --------- */
+
+.sx-capsule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid var(--sx-border);
+  border-radius: var(--sx-radius-pill);
+  background-color: var(--sx-tint-1);
+}
+
+.sx-capsule-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--sx-radius-pill);
+  background: transparent;
+  color: var(--sx-ink-muted);
+  font-family: inherit;
+  font-size: var(--sx-text-body);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--sx-dur-fast) var(--sx-ease-out),
+    transform var(--sx-dur-press) var(--sx-ease-out);
+}
+
+.sx-capsule-item[aria-selected='true'] {
+  color: var(--sx-ink);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .sx-capsule-item:not([aria-selected='true']):hover {
+    color: var(--sx-ink);
+  }
+}
+
+.sx-capsule-item:active {
+  transform: scale(0.97);
+}
+
+.sx-capsule-item:focus-visible {
+  outline: 2px solid var(--sx-accent);
+  outline-offset: -2px;
+}
+
+.sx-capsule-label {
+  position: relative;
+  z-index: 2;
+}
+
+.sx-capsule-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--sx-radius-pill);
+  background-color: var(--sx-pill-bg);
+  box-shadow: var(--sx-shadow-pill);
+  pointer-events: none;
+}
+
+/* --- Clerk's form and its placeholder ------------------------------------- */
+
+.sx-csi-clerk[data-mounted] .sx-ck-root {
+  animation: sx-csi-in var(--sx-dur-base) var(--sx-ease-out) both;
+}
+
+.sx-csi-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-height: 300px;
+  padding-top: 4px;
+}
+
+.sx-csi-placeholder > span {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: var(--sx-radius-pill);
+  background-color: var(--sx-tint-1);
+}
+
+.sx-csi-placeholder > .is-title {
+  width: 46%;
+  height: 24px;
+}
+
+.sx-csi-placeholder > .is-sub {
+  width: 72%;
+  height: 14px;
+  margin-bottom: 12px;
+}
+
+.sx-csi-placeholder > .is-accent {
+  background-color: color-mix(in srgb, var(--sx-accent) 22%, var(--sx-tint-1));
+}
+
+/* --- When signing in cannot go on ----------------------------------------- */
+
+.sx-csi-problem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sx-space-2);
+  padding: 8px 4px 4px;
+  text-align: center;
+}
+
+.sx-csi-problem-title {
+  margin: 0;
+  font-size: var(--sx-text-item);
+  font-weight: 600;
+  line-height: var(--sx-leading-snug);
+}
+
+.sx-csi-problem-body {
+  margin: 0;
+  max-width: 36ch;
+  font-size: var(--sx-text-body);
+  color: var(--sx-ink-muted);
+}
+
+.sx-csi-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sx-space-2);
+  min-height: 44px;
+  margin-top: var(--sx-space-3);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--sx-radius-pill);
+  background-color: var(--sx-accent);
+  color: var(--sx-accent-ink);
+  box-shadow: var(--sx-shadow-pill);
+  font: inherit;
+  font-size: var(--sx-text-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--sx-dur-fast) var(--sx-ease-out),
+    transform var(--sx-dur-press) var(--sx-ease-out);
+}
+
+@media (hover: hover) {
+  .sx-csi-pill:hover {
+    background-color: var(--sx-accent-hover);
+  }
+}
+
+.sx-csi-pill:active {
+  transform: scale(0.97);
+}
+
+.sx-csi-pill:focus-visible {
+  outline: 2px solid var(--sx-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .sx-csi-bar {
+    padding: 10px 10px 0;
+  }
+
+  .sx-csi-main {
+    padding: 16px 20px 20px;
+  }
+}
+
+/* Wide screens: the title on the left, the form on the right (Syntax #279). */
+@media (min-width: 900px) and (min-height: 560px) {
+  .sx-csi:not(.sx-csi-sheet) .sx-csi-window {
+    width: min(760px, 100%);
+  }
+
+  .sx-csi:not(.sx-csi-sheet) .sx-ck-card.sx-ck-flat {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--sx-space-12);
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .sx-csi:not(.sx-csi-sheet) .sx-ck-card.sx-ck-flat > * {
+    grid-column: 2;
+  }
+
+  .sx-csi:not(.sx-csi-sheet) .sx-ck-card.sx-ck-flat > .sx-ck-header {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .sx-csi:not(.sx-csi-sheet) .sx-ck-card.sx-ck-flat .sx-ck-title {
+    font-size: var(--sx-text-display);
+  }
+}
+
+@keyframes sx-csi-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-csi-window,
+  .sx-csi-clerk[data-mounted] .sx-ck-root {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { authClient } from '../lib/auth'
+import { useSignOut } from '../lib/clerkSignIn'
 import { navigate } from '../App'
 import { posthog } from '../lib/posthog'
 import { offersUpgrade, useMe } from '../lib/me'
@@ -65,6 +66,7 @@ export function AccountMenu({
 } = {}) {
   const { data: session } = authClient.useSession()
   const me = useMe(session?.user.id)
+  const signOut = useSignOut()
   const { theme, setTheme } = useTheme()
   const t = useT()
   const name = session?.user.name ?? ''
@@ -211,7 +213,7 @@ export function AccountMenu({
         <DropdownMenuItem
           tone="danger"
           onSelect={() =>
-            authClient.signOut().then(() => {
+            signOut().then(() => {
               posthog.reset()
               /* the shell has no marketing site: a signed-out reload of /
                  would show the landing page, so it goes to the sign-in form

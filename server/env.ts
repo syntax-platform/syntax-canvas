@@ -125,6 +125,9 @@ const schema = {
   /* unset in production = user credentials stored unencrypted (boot warns) */
   SECRETS_ENCRYPTION_KEYS: secretKeys({ default: [], devDefault: DEV_SECRET_KEYS }),
   TRUSTED_ORIGINS: list({ default: [] }),
+  /* Syntax's Clerk application (public by design): set, Canvas signs in with
+     Clerk (server/clerkSession.ts); unset, Canvas keeps its own form */
+  CLERK_PUBLISHABLE_KEY: str({ default: undefined }),
   AUTH_IP_HEADERS: list({ default: [] }),
   AUTH_TRUSTED_PROXIES: list({ default: [] }),
   SIGNUP_EMAIL_DOMAINS: list({ default: [] }),
