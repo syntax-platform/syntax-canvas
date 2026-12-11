@@ -6,7 +6,8 @@ import { initDesktopShell } from './lib/desktop'
 import { TooltipProvider } from './components/ui/tooltip'
 import { ErrorBoundary } from './components/ui/error-boundary'
 import { UpdateCard } from './components/UpdateCard'
-import { initTheme } from './lib/theme'
+import { initTheme, setTheme } from './lib/theme'
+import { setActiveBridge, startSyntaxBridge, trustedSyntaxOrigins } from './lib/syntaxBridge'
 import { initLocale } from './lib/i18n'
 import { installTranslateGuard } from './lib/translateGuard'
 import './styles.css'
@@ -14,6 +15,10 @@ import './styles.css'
 installTranslateGuard()
 initDesktopShell()
 initTheme()
+/* Inside Syntax's layer, say Canvas is ready and follow Syntax's theme (src/lib/syntaxBridge.ts). */
+setActiveBridge(
+  startSyntaxBridge({ win: window, origins: trustedSyntaxOrigins(import.meta.env.VITE_SYNTAX_URL), onTheme: setTheme }),
+)
 
 /* `bun run local`'s sign-in link (src/lib/localSignIn.ts), redeemed before the app asks who is signed in. Only a
    dev server or a build made with VITE_LOCAL_SIGN_IN=true (`bun run local up --prod`) has it: in any other build

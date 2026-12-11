@@ -1,4 +1,5 @@
 import { nanoid } from 'nanoid'
+import { activeBridge } from '../lib/syntaxBridge'
 
 /** A lesson is one designed graph. `kind` is which graph the lesson page draws. */
 export type LessonKind = 'cm-1' | 'cm-2' | 'cm-3' | 'cm-4' | 'cm-5' | 'cm-6' | 'cm-7' | 'cm-8'
@@ -99,6 +100,7 @@ export function createCourse(name = 'Untitled course'): SyntaxCourse {
     lessons: [{ id: nanoid(8), name: first.name, kind: first.kind }],
   }
   writeMade([course, ...readMade()])
+  activeBridge()?.courseSaved(course)
   return course
 }
 
@@ -116,6 +118,7 @@ export function addLesson(courseId: string): CourseLesson | null {
   }
   course.lessons = [...course.lessons, lesson]
   writeMade(made)
+  activeBridge()?.courseSaved(course)
   return lesson
 }
 
