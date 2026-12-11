@@ -20,18 +20,18 @@ import { db } from './db/index.ts'
 import * as authSchema from './db/auth-schema.ts'
 import { env } from './env.ts'
 
-export const CLERK_SESSION_PATH = '/api/clerk/session'
+const CLERK_SESSION_PATH = '/api/clerk/session'
 /** The account rows that say "this Canvas user is that Clerk user". */
-export const CLERK_PROVIDER_ID = 'clerk'
+const CLERK_PROVIDER_ID = 'clerk'
 const SESSION_AGENT = 'clerk'
 
 /** The email a Clerk person gets until a proven one is known: unique, and never a real address anyone could claim. */
-export function placeholderEmail(sub: string): string {
+function placeholderEmail(sub: string): string {
   return `clerk-${sub.toLowerCase().replace(/[^a-z0-9_-]/g, '')}@users.syntax.invalid`
 }
 
 /** The Canvas user for a Clerk person: found by `sub`, or made with the name the page sent. */
-export async function clerkUserFor(sub: string, name: unknown): Promise<string> {
+async function clerkUserFor(sub: string, name: unknown): Promise<string> {
   const [linked] = await db
     .select({ userId: authSchema.account.userId })
     .from(authSchema.account)
